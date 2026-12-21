@@ -2,7 +2,7 @@
 const T=THREE,$=id=>document.getElementById(id),el=$('view'),mobile=matchMedia('(pointer:coarse)').matches||innerWidth<760
 const scene=new T.Scene(),cam=new T.PerspectiveCamera(36,1,.15,90),V=T.Vector3,PI=Math.PI,TAU=PI*2
 let renderer
-try{renderer=new T.WebGLRenderer({canvas:el,antialias:!mobile,alpha:true})}catch(e){$('hint').textContent='이 기기의 브라우저에서 WebGL을 켜 줘.';throw e}
+try{renderer=new T.WebGLRenderer({canvas:el,antialias:!mobile,alpha:true});renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12}catch(e){$('hint').textContent='이 기기의 브라우저에서 WebGL을 켜 줘.';throw e}
 const min=Math.min,max=Math.max,clamp=(x,a,b)=>max(a,min(b,x)),rand=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)],dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z)
 let seed=19238;function rnd(){return (seed=seed*16807%2147483647)/2147483647}
 function resize(){cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();renderer.setPixelRatio(min(devicePixelRatio,mobile?1.25:1.75));renderer.setSize(innerWidth,innerHeight,false)}
@@ -27,7 +27,7 @@ for(let [type,groups] of Object.entries(KIT[0])){
 }
 const sun=new T.DirectionalLight(0xffedc3,2.15),sky=new T.HemisphereLight(0xfff9ee,0xb9ab91,2),rim=new T.DirectionalLight(0xffdea9,1.2)
 scene.add(sky,sun,rim,sun.target);rim.position.set(3,4,-6)
-renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;sun.castShadow=true;sun.shadow.mapSize.set(mobile?512:2048,mobile?512:2048);Object.assign(sun.shadow.camera,{left:-15,right:15,top:15,bottom:-15,near:1,far:65});sun.shadow.normalBias=.021;sun.shadow.bias=-.0003
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;sun.castShadow=true;sun.shadow.mapSize.set(mobile?512:2048,mobile?512:2048);Object.assign(sun.shadow.camera,{left:-13,right:13,top:13,bottom:-13,near:1,far:65});sun.shadow.normalBias=.021;sun.shadow.bias=-.0003
 const names=['lion','bun','pig','cat','crab','fruit','dog','moth','hare','ghost']
 function rig(type,finish=mat){
  let o=new T.Group()
@@ -67,7 +67,7 @@ const ground=texture(mobile?1024:2048,(p,N)=>{
   p.fillStyle=pick(['#ffffbe58','#657d4538','#504f2221','#fff5a542']);p.beginPath();p.ellipse(rnd()*64-32,rnd()*64-32,rnd()*.111+.023,.044,rnd()*PI,0,TAU);p.fill()
  }
 })
-ground.anisotropy=4;const gardenFloor=plane(64,64,new T.MeshLambertMaterial({map:ground}),0,0,0);gardenFloor.receiveShadow=true
+ground.anisotropy=mobile?4:8;const gardenFloor=plane(64,64,new T.MeshLambertMaterial({map:ground}),0,0,0);gardenFloor.receiveShadow=true
 const shadeMap=texture(128,p=>{let r=p.createRadialGradient(64,64,5,64,64,64);r.addColorStop(0,'#37232dbb');r.addColorStop(.55,'#40262755');r.addColorStop(1,'#3e333000');p.fillStyle=r;p.fillRect(0,0,128,128)})
 const shade=new T.MeshBasicMaterial({map:shadeMap,depthWrite:false,transparent:true})
 function shadow(o,w){plane(w,w*.83,shade,0,.027,0,o)}
@@ -100,7 +100,11 @@ for(let n of ['blossom','tuft']){
 const motes=new T.BufferGeometry(),dots=[]
 for(let i=0;i<(mobile?240:530);i++)dots.push(rnd()*48-24,rnd()*4,rnd()*48-24)
 motes.setAttribute('position',new T.Float32BufferAttribute(dots,3))
-const sparks=new T.Points(motes,new T.PointsMaterial({color:0xfff49e,size:.066,transparent:true,opacity:.84}));scene.add(sparks)
+const sparks=new T.Points(motes,new T.PointsMaterial({color:0xfff49e,size:.066,transparent:true,opacity:.84,blending:T.AdditiveBlending,depthWrite:false}));scene.add(sparks)
+const petalGeo=new T.BufferGeometry(),petalPos=[]
+for(let i=0;i<(mobile?90:180);i++)petalPos.push(rnd()*48-24,rnd()*5,rnd()*48-24)
+petalGeo.setAttribute('position',new T.Float32BufferAttribute(petalPos,3))
+const petals=new T.Points(petalGeo,new T.PointsMaterial({color:0xffc7d9,size:.11,transparent:true,opacity:.75,depthWrite:false}));petals.frustumCulled=false;scene.add(petals)
 const objects=new Map(),tagMap=new Map()
 function remove(o){if(!objects.has(o))return;scene.remove(objects.get(o));objects.delete(o);tagMap.get(o)?.remove();tagMap.delete(o)}
 function sprite(a){
@@ -127,13 +131,15 @@ function sprite(a){
  else shadow(o,1.3)
  Models.finish(o,a);objects.set(a,o);scene.add(o);return o
 }
-let angle=0,yaw=0,zoom=1,focus=new V(),clockT=0,flash=0
+let angle=0,yaw=0,zoom=1,focus=new V(),clockT=0,flash=0,shake=0,hitT=0
 const sunColor=new T.Color(0xffedc3),nightColor=new T.Color(0x7589ce),dawn=new T.Color(0xffaf77),mistDay=new T.Color(0xffefd2),mistNight=new T.Color(0x454574)
 let pulse=new T.Mesh(new T.RingGeometry(.93,1,40),new T.MeshBasicMaterial({color:0xffefab,transparent:true,side:2}));pulse.rotation.x=-PI/2;scene.add(pulse)
 const shards=Array.from({length:13},()=>{let m=new T.Mesh(new T.OctahedronGeometry(.094),new T.MeshBasicMaterial());scene.add(m);m.visible=false;return m})
 let at=0
 function burst(a,c){at=.46;for(let m of shards){m.position.set(a.x,1,a.z);m.material.color.set(c);m.vel=new V(rand(-3,3),rand(1,4),rand(-3,3))}}
 let wave=-1
+const hitRing=new T.Mesh(new T.RingGeometry(.55,.72,36),new T.MeshBasicMaterial({color:0xffffff,transparent:true,side:2,depthWrite:false}));hitRing.rotation.x=-PI/2;hitRing.visible=false;scene.add(hitRing)
+function hitFx(a,strong){hitT=.34;hitRing.position.set(a.x,.17,a.z);hitRing.material.color.set(strong?0xff5a4e:0xffe9a8);burst(a,strong?0xff8a5c:0xffda65)}
 const drops=new Float32Array(6*380),drizzle=new T.BufferGeometry()
 for(let i=0;i<drops.length;i+=6){drops[i]=rand(-10,10);drops[i+1]=rand(0,9);drops[i+2]=rand(-9,9);drops[i+3]=drops[i]+.075;drops[i+4]=drops[i+1]+.34;drops[i+5]=drops[i+2]}
 drizzle.setAttribute('position',new T.BufferAttribute(drops,3));let rain=new T.LineSegments(drizzle,new T.LineBasicMaterial({color:0xdaf2ff,transparent:true,opacity:.49}));rain.frustumCulled=false;scene.add(rain)
@@ -142,10 +148,13 @@ function draw(dt){
  yaw+=(angle-yaw)*min(1,dt*8)
  focus.lerp(new V(p.x,.83+Canopy.h(p),p.z),min(1,dt*9))
  let distance=(cam.aspect <.85?15.5:12.6)*zoom*ForestTech.lens.scale*Grove.camera(dt)
- cam.position.set(Math.sin(yaw) *distance*.813,distance*.582,Math.cos(yaw)*distance*.813).add(focus);cam.lookAt(focus);cam.updateMatrixWorld();Fable.camera()
- sun.position.copy(focus).add(new V(-8,16,7));sun.target.position.copy(focus);sun.intensity=2.14-night*1.47;sky.intensity=1.96-night*1.04;rim.intensity=1.04-night*.58
- sun.color.copy(sunColor).lerp(dawn,gold).lerp(nightColor,night);sky.color.set(0xfff6ef).lerp(nightColor,night);fog.color.copy(mistDay).lerp(dawn,gold*.55).lerp(mistNight,night);fog.density=.024+night*.013+(S.weather==='fog'?.018:0)
- sparks.position.set(Math.sin(t*.22),Math.sin(t*.62)*.3,Math.cos(t*.22));sparks.material.size=.054+night*.066
+ cam.position.set(Math.sin(yaw) *distance*.813,distance*.582,Math.cos(yaw)*distance*.813).add(focus);if(shake>0){cam.position.x+=(Math.random()-.5)*shake;cam.position.y+=(Math.random()-.5)*shake*.7;shake=max(0,shake-dt*1.6)}cam.lookAt(focus);cam.updateMatrixWorld();Fable.camera()
+ sun.position.copy(focus).add(new V(-8,16,7));sun.target.position.copy(focus);sun.intensity=2.38-night*1.6;sky.intensity=1.9-night*1.0;rim.intensity=1.3-night*.7
+ sun.color.copy(sunColor).lerp(dawn,gold).lerp(nightColor,night);sky.color.set(0xfff6ef).lerp(nightColor,night);fog.color.copy(mistDay).lerp(dawn,gold*.55).lerp(mistNight,night);fog.density=.021+night*.013+(S.weather==='fog'?.018:0)
+ sparks.position.set(Math.sin(t*.22),Math.sin(t*.62)*.3,Math.cos(t*.22));sparks.material.size=.054+night*.066;sparks.material.opacity=.62+night*.34+.12*Math.sin(t*2.3)
+ petals.position.set(p.x+Math.sin(t*.35)*1.4,0,p.z+Math.cos(t*.28)*1.4);petals.rotation.y=t*.05;petals.material.opacity=.5*(1-night*.75)
+ {let pp=petalGeo.attributes.position.array;for(let i=1;i<pp.length;i+=3){pp[i]-=dt*.55;if(pp[i]<.1)pp[i]+=5}petalGeo.attributes.position.needsUpdate=true}
+ hitT-=dt;hitRing.visible=hitT>0;if(hitT>0){let k=1-hitT/.34;hitRing.scale.setScalar(.6+k*1.9);hitRing.material.opacity=.95*(1-k)}
  ripples.forEach((o,i)=>o.scale.x=.22+.19*Math.sin(t*1.5+i))
  at-=dt;for(let m of shards){m.visible=at>0;if(m.visible){m.position.addScaledVector(m.vel,dt);m.vel.y-=dt*11;m.scale.setScalar(at*2.5)}}
  wave-=dt;pulse.visible=wave>0;if(wave>0){pulse.scale.setScalar((.54-wave)*8);pulse.material.opacity=wave*1.82}
@@ -187,7 +196,7 @@ function draw(dt){
    if(a.kind==='plot')b.scale.y=clamp(1-(a.ready-S.time)*.024,.23,1)
    if(a.kind==='cap')b.position.y=.043*Math.sin(t*3+a.x)
   }
-  Fable.before(o,a);o.scale.setScalar(s);Models.animate(o,a,t);Wild.pose(o,a,t,dt);ForestTech.animate(o,a,dt);R2.pose(o,a,t,dt);Grove.pose(o,a,t,dt);Canopy.pose(o,a,t,dt);Paper.pose(o,a,t,dt);Fable.pose(o,a,t,dt)
+  Fable.before(o,a);o.scale.setScalar(s*(a.hurt>0?1+.13*Math.sin(t*42):1));Models.animate(o,a,t);Wild.pose(o,a,t,dt);ForestTech.animate(o,a,dt);R2.pose(o,a,t,dt);Grove.pose(o,a,t,dt);Canopy.pose(o,a,t,dt);Paper.pose(o,a,t,dt);Fable.pose(o,a,t,dt)
  }
  Grove.draw(t,dt);Canopy.draw(t,dt);Wild.paint(dt,t);R2.world(dt,t);Flow.visuals(t,dt);Paper.world(t);Fable.world(t,dt);Fable.render(dt);R2.capture();filmFrame()
 }

@@ -67,7 +67,9 @@ function erase(a){S.land=S.land.filter(b=>b!==a);remove(a)}
 function free(b){for(let a of S.folk)if(a.caught===b.id){a.caught=null;a.inside=0;a.hp=39;a.food=53;a.x=b.x;a.z=b.z;say(a,'밖이다!');memory(a,'날 꺼내 줬어.',24);log(a.name+' 구출!')}}
 function damage(a,n,b){
  if(Fable.trait(a,2)&&b&&Math.cos(Math.atan2(b.x-a.x,b.z-a.z)-a.dir)<-.25&&!(a.watch50>S.time)){a.watch50=S.time+3;a.dir=Math.atan2(b.x-a.x,b.z-a.z);say(a,"뒤에도 눈 있거든.");return}if(b?.bind40>S.time||b?.jail40>S.time||a.hurt>0||a.gone||Wild.avoid(a,b)||R2.parry(a,b))return;if(a.boss&&b===me)n*=.65
- n=R2.damage(a,b,Wild.hit(a,b,n));a.hp-=n;Paper.harmed(a,b,a.hp<=0);a.hurt=.38;burst(a,0xffda65)
+ n=R2.damage(a,b,Wild.hit(a,b,n));a.hp-=n;Paper.harmed(a,b,a.hp<=0);a.hurt=.38;hitFx(a,a===me||n>=14)
+ if(b&&a.hp>0){let d=max(.2,dist(a,b)),kx=(a.x-b.x)/d*.5,kz=(a.z-b.z)/d*.5;if(!blocked(a.x+kx,a.z+kz)){a.x+=kx;a.z+=kz}}
+ if(a===me)shake=max(shake,.34);else if(b===me)shake=max(shake,.2)
  if(a===me){Flow.interrupt();flash=.25;beep(112);if(a.hp<=0&&!R2.swallow(b))end(b);return}
  if(b===me&&a.id<100000){if(a.mad<=0)Fable.incident(a,"다툼",b);memory(a,'내게 앞발을 휘둘렀어.',-21);a.mad=12}
  if(a.hp>0)return
@@ -323,7 +325,7 @@ function strike(power){
  if(panel.open||watch||me.cd>0||power&&roarCD>0)return
  let list=S.folk.filter(a=>a!==me&&alive(a)&&!a.inside&&!a.visitor&&dist(me,a)<(power?4.25:2.36))
  list.sort((a,b)=>((b.mad>0||b.job==='포식')?1:0)-((a.mad>0||a.job==='포식')?1:0)||dist(me,a)-dist(me,b))
- me.swing=.26;me.cd=.39;beep(power?98:233)
+ me.swing=.26;me.cd=.39;beep(power?98:233);shake=max(shake,power?.42:.1)
  if(power){Grove.roar();roarCD=6;wave=.54;pulse.position.set(me.x,.23,me.z);for(let a of list)if(!a.party){a.stun=2.6;a.wait=0;say(a,'으악!')}}
  else if(list.length){
   let a=list[0];me.dir=Math.atan2(a.x-me.x,a.z-me.z);if(a.id>=100000)me.hunting=a.id

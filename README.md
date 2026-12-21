@@ -1,6 +1,6 @@
 # Duo · 부부 홈페이지와 괴물의 숲
 
-Codex와 Muse가 **같은 로컬 저장소를 차례로** 사용한다. main 한 개를 사용하고 GitHub 전송과 수신은 소유자가 직접 실행한다. 처음에는 AGENTS.md와 DEV_STATUS.md를 읽는다.
+Codex와 Muse가 **같은 프로젝트를 차례로** 사용한다. main 한 개를 사용하고 GitHub 전송과 수신은 소유자가 직접 실행한다. 처음에는 AGENTS.md와 DEV_STATUS.md를 읽는다.
 
 ## 일상 작업
 
@@ -40,9 +40,15 @@ node tests/full.cjs
 
 ## 최초 연결과 보호
 
-- Windows 배치 파일은 Node.js, 사용자 문서의 Codex\DuoStudio\GitHub 아래 git\cmd\git.exe와 bin\gh.exe를 사용한다. AI 실행기와 독립적으로 쓴다. GitHub CLI 사용자 설정은 같은 도구 폴더의 profile에 둔다. 해당 폴더는 복사하거나 공유하지 않는다. PowerShell에서 직접 확인할 때는 $env:GH_CONFIG_DIR="$env:USERPROFILE\Documents\Codex\DuoStudio\GitHub\profile" 설정을 먼저 한다. 코드는 최초 승인용이며 토큰은 프로젝트에 넣지 않는다. 계정 또는 PC 변경, 인증 취소·만료 시 재승인이 필요할 수 있다.
+- Windows 배치 파일은 Node.js, 사용자 문서의 Codex\DuoStudio\GitHub 아래 git\cmd\git.exe와 bin\gh.exe를 사용한다. AI 실행기와 독립적으로 쓴다. GitHub CLI 사용자 설정은 같은 도구 폴더의 profile에 둔다. 해당 폴더는 복사하거나 공유하지 않는다. Duo에서 node tools/sync.cjs auth로 연결을 확인한다. Windows 사용자별 DPAPI로 인증 파일을 보관하며 원격 작업 동안만 풀고 종료 시 다시 암호화한다. 강제 종료 시 평문 hosts.yml이 남을 수 있어 다른 작업 종료를 확인한 후 인증 확인을 다시 실행한다. 코드는 최초 승인용이며 토큰은 프로젝트에 넣지 않는다. 계정 또는 PC 변경, 인증 취소·만료 시 재승인이 필요할 수 있다.
 - GitHub에 연결되지 않은 로컬 기준 저장소에서는 setup.bat가 인증된 계정의 duo-forest 비공개 저장소 신규 생성 및 최초 푸시를 요청한다. 같은 이름의 원격을 임의로 재사용하지 않는다. GitHub에서 새로 복제한 경우 기존 서버에 대응하는 webapp 경로와 JDBC 설정을 먼저 준비한다. 새 PC에서 빈 Tomcat을 대상으로 양방향 동기화를 실행하지 않는다.
 - 운영용 WEB-INF, 초대 코드, DB 연결, 저장과 게임 사본을 GitHub에 올리지 않는다. JDBC URL은 기존 로컬 JSP에서만 읽는다. 상세 내용은 DATABASE.md를 참고한다. GitHub 저장소 하나만으로 개인 사이트를 복구할 수 없다.
 - 새 리소스는 tools/assets.json의 허용 경로와 .gitignore를 함께 검토한다. 민감한 값 검사는 보조 장치다. 전송 전 변경된 소스와 파일 이름을 사람이 검토한다. 프로그램과 비밀 설정은 제외한다.
 - 파일 반영 전 바뀌는 파일은 .git/duo-backups 아래 로컬에만 보관한다. JDBC 주소가 포함될 수 있어 외부에 공유하지 않는다. 충돌 시 양쪽 상태를 보존하며 멈춘다. 원격 변경과 내 변경을 수동으로 검토하고 통합한다. 강제 푸시와 강제 초기화는 사용하지 않는다.
 - 다른 작업 중 배치를 실행하지 않는다. 실행 중 강제 종료됐다면 .git/duo-sync.lock, 백업 및 Git 상태를 확인한다. 실제 동기화가 종료된 것을 확인하기 전에는 잠금을 해제하지 않는다. 쓰기 권한 오류가 나면 기존 권한을 가진 계정으로 다시 실행한다.
+
+## Muse 클라우드에서 이어가기
+
+- Windows 로그인과 배치는 별도 컴퓨터에 전달되지 않는다. Muse 브라우저에서 직접 GitHub에 로그인해 비공개 main의 Code → Download ZIP을 사용하거나 Windows에서 받은 소스 ZIP만 전달한다. GitHub 암호, 토큰, 도구 폴더, 실제 서버 폴더는 전달하지 않는다.
+- Muse에는 AGENTS.md와 DEV_STATUS.md를 먼저 읽고 수정한 파일만 원래 경로대로 돌려달라고 요청한다. 기준 커밋을 기록한다. 원격 변경이나 자동 업로드는 금지한다.
+- Windows에서 기준 커밋과 git rev-parse HEAD가 같고 check.bat가 깨끗할 때만 변경 파일을 별도 폴더에서 비교한 뒤 Duo에 반영한다. 삭제 및 실행 파일은 개별 검토한다. 이후 check.bat → apply.bat → 로컬 테스트 → push.bat 순서로 진행한다.

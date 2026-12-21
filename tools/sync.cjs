@@ -258,12 +258,47 @@ function execute(){
  if(review(tree(target)).size||status())fail('반영 후 변경이 발견됐습니다. 백업과 Git 상태를 확인하세요.')
  log('로컬 반영 검증 완료 '+target.slice(0,10))
 }
+function vault(open){
+ const script=`
+ $ErrorActionPreference='Stop'
+ Add-Type -AssemblyName System.Security
+ $f=Join-Path $env:GH_CONFIG_DIR 'hosts.yml'
+ $v=Join-Path $env:GH_CONFIG_DIR 'auth.dpapi'
+ if($env:DUO_OPEN -eq '1'){
+   if((Test-Path -LiteralPath $v) -and !(Test-Path -LiteralPath $f)){
+     $b=[Security.Cryptography.ProtectedData]::Unprotect([IO.File]::ReadAllBytes($v),$null,'CurrentUser')
+     [IO.File]::WriteAllBytes($f,$b)
+   }
+ }elseif(Test-Path -LiteralPath $f){
+   $b=[IO.File]::ReadAllBytes($f)
+   if(!$b.Length){throw 'empty'}
+   $tmp=$v+'.new'
+   [IO.File]::WriteAllBytes($tmp,[Security.Cryptography.ProtectedData]::Protect($b,$null,'CurrentUser'))
+   $c=[Security.Cryptography.ProtectedData]::Unprotect([IO.File]::ReadAllBytes($tmp),$null,'CurrentUser')
+   if([Convert]::ToBase64String($b) -cne [Convert]::ToBase64String($c)){throw 'verify'}
+   if(Test-Path -LiteralPath $v){[IO.File]::Replace($tmp,$v,$v+'.bak')}else{[IO.File]::Move($tmp,$v)}
+   Remove-Item -LiteralPath $f
+ }`
+ const r=spawnSync('powershell.exe',['-NoProfile','-NonInteractive','-Command',script],{windowsHide:true,env:{...process.env,DUO_OPEN:open?'1':'0'}})
+ if(r.status!==0)fail('GitHub 인증 파일 보호 처리 실패. profile 폴더를 확인하세요.')
+}
 if(require.main===module){
  const lock=path.join(meta,'duo-sync.lock')
+ const needsProfile=['push','pull','setup','auth'].includes(action)
  let locked=false
- try{fs.mkdirSync(lock);locked=true;execute()}
+ try{
+  fs.mkdirSync(lock);locked=true
+  if(needsProfile)vault(true)
+  if(action==='auth')log(gh('api','user','--jq','.login'))
+  else execute()
+ }
  catch(e){console.error('\n[실패] '+(e.code==='EEXIST'&&!locked?'실행 중인 동기화 작업을 확인하세요.':e.message));process.exitCode=1}
- finally{if(locked)fs.rmdirSync(lock)}
+ finally{
+  if(locked){
+   try{if(needsProfile)vault(false)}catch(e){console.error(e.message);process.exitCode=1}
+   fs.rmdirSync(lock)
+  }
+ }
 }
 module.exports={walk,read,live,root,check,ensure,deploy,oid}
 

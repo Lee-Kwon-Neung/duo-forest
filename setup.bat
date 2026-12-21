@@ -9,9 +9,11 @@ if not exist "%KIT%\git\cmd\git.exe" goto :missing
 if not exist "%KIT%\bin\gh.exe" goto :missing
 where node.exe >nul 2>&1 || goto :missing
 set "GH_CONFIG_DIR=%KIT%\profile"
+if exist "%GH_CONFIG_DIR%\auth.dpapi" goto :linked
 gh auth status --hostname github.com >nul 2>&1
 if errorlevel 1 gh auth login --hostname github.com --git-protocol https --web --skip-ssh-key
 if errorlevel 1 goto :error
+:linked
 node tools\sync.cjs setup
 if errorlevel 1 goto :error
 echo [OK] 완료했습니다.

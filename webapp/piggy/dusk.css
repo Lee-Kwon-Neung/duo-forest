@@ -1,0 +1,14 @@
+body{background:#080d17;color:#f8ecd7;font-weight:600}
+button,.badge,.talk,.panel{background:linear-gradient(145deg,#202637f7,#0a101bf7);color:#f8ecd7;border:1px solid #ac885d;border-radius:5px;box-shadow:0 4px 18px #03040a80,inset 0 0 0 3px #101927,inset 0 0 0 4px #bf935329}
+button:hover,button:active,.held,.notes .lit{background:#534233;color:#ffe6ab;box-shadow:0 0 16px #eca34f66}
+.primary,.pad .fire{background:linear-gradient(#853f3a,#57212b);color:#ffeabf;border:1px solid #e2b36d;box-shadow:inset 0 0 0 3px #492024,inset 0 0 0 4px #ffdf9138,0 4px 20px #050817b0;border-radius:4px}
+.primary:hover{background:#954835}.primary{font-size:16px;letter-spacing:2px;min-width:184px}
+.start small{background:transparent;color:#ffe4b7;text-shadow:0 2px 4px black;letter-spacing:2px}
+.hint small,.talk small{color:#efc27b}.talk{padding:28px 25px 17px;line-height:1.75}.talk b{background:#38232a;color:#f3cc88;border:1px solid #b88b58;border-radius:3px}
+.top button{border-radius:50%}.pad button{border-radius:11px}.notes button{border-radius:5px;font-family:serif}.notes .lit{background:#dca460;color:#201925}.note{font-weight:500}
+#game:after{opacity:.13}#veil{background:#030b19ac}.panel h2{color:#edc590}
+@media(min-aspect-ratio:11/10){.start{left:30%;bottom:16%}}
+@media(max-height:490px){.talk{padding:17px 19px 10px}.start{bottom:9%}}
+
+.talk{padding-left:108px;min-height:127px}.talk b{left:106px}.cameo{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:80px;height:80px;background-color:#3f3432;border:1px solid #d6a06b;border-radius:50%;box-shadow:inset 0 0 12px #0009,0 0 0 3px #101422,0 0 0 4px #967345;background-image:url(cast.png);background-repeat:no-repeat}
+@media(max-width:440px),(max-height:490px){.cameo{width:58px;height:58px;left:11px}.talk{padding-left:82px;font-size:14px;min-height:96px}.talk b{left:81px}}

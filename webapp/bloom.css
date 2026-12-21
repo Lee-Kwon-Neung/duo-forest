@@ -1,0 +1,20 @@
+#forecast{position:fixed;left:50%;transform:translateX(-50%);top:clamp(126px,19vh,156px);background:#172346ed;color:#fff3bc;padding:7px 14px;border:1px solid #fff5b9;border-radius:20px;pointer-events:none;white-space:nowrap;font-size:clamp(11px,3vw,16px)}
+#forecast.alert{background:#a11e47;color:white;box-shadow:0 0 20px #ff6387}
+body:has(#hud[hidden]) #forecast{display:none}
+#arena:after{background:radial-gradient(ellipse at 50% 48%,transparent 35%,#09143970),linear-gradient(118deg,#ffedb64d 12%,transparent 28%,#fff4ae29 30%,transparent 45%)}
+#bossHP div{background:linear-gradient(#ffcc86,#f05c61)}
+@media(max-height:500px){#forecast{top:96px}}
+#worldCover{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main:has(h1) .stamp{color:#ffe8ad;background:#2717448c;border-radius:30px;border:1px solid #ffde9380;padding:6px 18px;transform:none}
+h1{font-size:clamp(40px,7vw,74px);color:#fff7dd;text-shadow:0 4px #a04268,0 7px #251937,0 10px 26px #281741}
+h1 span{color:#ffde79;background:none}
+h1+p,.hint{color:#ffefdc;text-shadow:0 1px 4px #201236;font-size:clamp(11px,2.9vw,15px)}
+.hero,.hero:nth-child(2){border:2px solid #fff6c4;border-radius:32px 32px 18px 18px;box-shadow:inset 0 0 0 5px #fff7dc66,0 8px 0 #231b41,0 22px 44px #22134080;overflow:hidden;color:white;background:radial-gradient(circle at 50% 30%,#ffec9f 0 18%,#feac7166 18.3% 29%,transparent 29.4%),linear-gradient(160deg,#e88e70,#a84963 50%,#442458 90%)}
+.hero:nth-child(2){background:radial-gradient(circle at 50% 30%,#c9fbff 0 18%,#83d6ff66 18.3% 29%,transparent 29.4%),linear-gradient(160deg,#6edfe7,#5a6abd 50%,#352058 90%)}
+.hero small{color:#fff7ea}.hero strong{color:#302444}.hero:before,.hero:nth-child(2):before{background:none;content:'✧';top:15%;left:5%;font-size:27px}
+.hero canvas{width:min(100%,22vh,204px);filter:drop-shadow(0 7px 0 #24153440)}
+main:has(h1) .row button{background:#282046db;color:white;border:1px solid #ffe6b376;box-shadow:0 3px #15112b;border-radius:24px}
+main:has(h1) .row .ranking{color:#ffdf8c;border-color:#ffdf8c}
+main:has(h1) .row{gap:10px}
+@media(max-width:500px){.hero,.hero:nth-child(2){border-radius:19px}.hero small{font-size:10px}.hero canvas{width:100%}.hero:before,.hero:nth-child(2):before{left:0;font-size:18px}.hero:after{right:9%;font-size:20px}main:has(h1) .row button{font-size:12px}}
+@media(prefers-reduced-motion:no-preference){.hero canvas{animation:levitate 2.5s ease-in-out infinite alternate}.hero:nth-child(2) canvas{animation-delay:-2s}@keyframes levitate{to{transform:translateY(-6px) rotate(-4deg)}}}

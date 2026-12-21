@@ -1,0 +1,19 @@
+#arena,#arena canvas,#arena:after{position:fixed;inset:0;width:100%!important;height:100%!important;pointer-events:none}
+#arena:after{content:"";background:radial-gradient(ellipse at 50% 46%,transparent 45%,#10244545),linear-gradient(115deg,#ffeda932,transparent 37%)}
+#arena:has(canvas[hidden]):after{display:none}
+body{min-height:100vh;background-image:radial-gradient(ellipse at 0 0,#ffe7b3b0,transparent 48%),radial-gradient(ellipse at 100% 90%,#f9ccd584,transparent 46%),linear-gradient(#a4bce637 1px,transparent 1px),linear-gradient(90deg,#a4bce637 1px,transparent 1px);background-size:100% 100%,100% 100%,25px 25px,25px 25px}
+.hero{background:radial-gradient(circle at 50% 32%,#fff5c3 0 31%,transparent 31.5%),linear-gradient(#ffe7a3,#fffbef 70%)}
+.hero:nth-child(2){background:radial-gradient(circle at 50% 32%,#ffe6e6 0 31%,transparent 31.5%),linear-gradient(#ffbdc6,#fff6f5 70%)}
+.hero canvas{filter:drop-shadow(0 6px 0 #3923471f)}
+.hero:after{content:'✦';position:absolute;top:18%;right:13%;font-size:26px;color:#fff;filter:drop-shadow(1px 2px #40304d);transform:rotate(14deg)}
+.hero small{font-size:clamp(10px,2.8vw,13px)}
+.panel,#loadout span,#pause,.ranking{background:#2e2943f5;color:#fffbed;border-color:#fff8dc;box-shadow:0 3px 0 #312744ad,0 6px 18px #27224828}
+.panel small{color:#fff0bf}.bar{background:#141227;border-color:#131026;height:11px}.bar #hp{background:linear-gradient(#ffabb1 20%,#ff6371 35%)}.bar #xp{background:linear-gradient(#c2ffdd 20%,#45d1b4 35%)}
+.identity{margin:12px auto}.identity button{padding:6px 25px}
+.ledger{max-width:580px}.ledger h2{margin:12px}.ledger .row,#standings{margin:14px 0}
+.match,.standing{display:grid;grid-template-columns:1fr auto;gap:3px;text-align:left;padding:10px 4px;border-bottom:1px dashed #baabb3;font-size:14px}
+.match :nth-child(even),.standing strong{text-align:right}
+.standing{border:none;background:#ffefb4;padding:12px;border-radius:12px;margin-bottom:10px;font-size:17px}
+.standing small{grid-column:span 2}.match small{font-size:clamp(10px,2.8vw,13px)}
+@media(prefers-reduced-motion:no-preference){.hero:after{animation:shine 2.2s ease-in-out infinite alternate}@keyframes shine{to{transform:translateY(12px) rotate(-20deg) scale(.72)}}}
+

@@ -1,0 +1,28 @@
+.chatScene{position:relative;background:linear-gradient(120deg,#fff1c9,#ffefe3 75%,#d9f6ea)}
+.chatScene:after{content:'♡';position:absolute;right:4%;top:14%;font:900 28px Georgia;transform:rotate(14deg);color:#bd515652}
+.chatScene small{font-size:12px;word-break:keep-all}
+.chatHead b:after{content:'　·　똑, 똑, 똑';color:#ffd68b;font-size:12px}
+.bubble>div{word-break:keep-all;max-width:calc(100% - 52px)}
+@media(max-width:420px){.bubble>div{font-size:13px;padding:5px 9px}.chatScene:after{display:none}.chatScene h2{font-size:16px}#clock small{font-size:10px}}
+@media(max-height:460px){.chatScene:after{display:none}.chatScene h2{font-size:14px}.bubble>div{font-size:12px;padding:3px 7px}}
+
+.reunion{width:clamp(88px,16vh,136px);height:clamp(64px,12vh,96px);display:flex;align-items:flex-end;justify-content:center;position:relative;flex:none}
+.reunion canvas{width:61%;height:auto;margin:0 -5%;animation:reunite .85s both}
+.reunion canvas+canvas{--from:36px}
+.reunion i{position:absolute;left:50%;top:-6px;transform:translateX(-50%);color:#e23861;font:900 22px Georgia;animation:chatPop .27s .55s both}
+@keyframes reunite{from{opacity:0;translate:var(--from,-36px) 0}65%{translate:0 -6px}to{translate:0 0}}
+@media(max-height:460px){.reunion{width:76px;height:59px}}
+@media(prefers-reduced-motion:reduce){.reunion canvas,.reunion i{animation:none}}
+@media(max-height:460px) and (orientation:landscape){
+ #forecast{top:84px!important;max-width:54vw;font-size:11px!important;padding:3px 7px!important}
+ #clock{top:4px!important;font-size:11px!important;line-height:1.2;padding:5px!important}
+ #clock small{font-size:10px!important}
+}
+.roadThread{height:36px;margin:0 8%;position:relative;pointer-events:none}
+.roadThread:before,.roadThread:after{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px dashed #c59f9a}
+.roadThread:after{border-top:3px solid #e57d73;right:calc(100% - var(--near))}
+.roadThread canvas{position:absolute;z-index:1;top:2px;width:34px;height:34px;border-radius:50%;background:#ffe28e;border:1.5px solid #66424f;translate:-50% 0}
+.roadThread canvas:first-child{left:var(--near)}
+.roadThread canvas:last-child{left:calc(100% - var(--near));background:#9ee8d4}
+.roadThread span{position:absolute;left:50%;translate:-50% 0;top:9px;color:#d94257;font-size:16px;background:#fffaf1;padding:0 3px;z-index:1}
+@media(max-height:670px){.roadThread{display:none}}

@@ -1,0 +1,29 @@
+#screen .kit{max-width:690px;padding:18px}
+.starterGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+#screen .starterGrid button{padding:4px 2px;font-size:14px;display:flex;align-items:center;justify-content:center;gap:6px}
+.starterGrid img{width:51px;height:51px;filter:drop-shadow(0 2px #49334944)}
+#screen .kit .identity{margin:6px auto}
+#screen .kit h3{margin:10px 0 2px}
+#screen .kit .options{margin:8px auto}
+#screen .kit .options button{padding:7px;font-size:15px}
+#screen .kit .options i{margin:0}
+#screen .kit .options svg{width:32px;height:32px}
+#toyHint{background:#fff8e4d9;border-radius:8px;padding:7px 3px;font-size:14px;word-break:keep-all}
+#toyHint small{color:#9c4332}
+#screen .kit .row:last-child{margin-top:10px}
+#screen .kit .sel{background:#ffd673;outline:2px solid #8e4826;outline-offset:-5px}
+#screen .kit .options small{margin:1px auto 0}
+#forecast{max-width:97vw;white-space:normal;text-align:center;word-break:keep-all}
+#screen .bestMoves{margin:10px auto;padding:7px;border-radius:8px;background:#fff7d9}
+@media(max-width:540px){
+#screen .kit{padding:10px}
+#screen .starterGrid button{flex-direction:column;gap:0;font-size:12px;padding:4px 0}
+.starterGrid img{width:39px;height:39px}
+#screen .kit h2{font-size:21px}
+#screen .kit h3{font-size:15px}
+#screen .kit .options button{font-size:13px;padding:5px 1px}
+#screen .kit small,#toyHint{font-size:12px}
+#screen .kit .options small{font-size:10px}
+#screen .kit .options svg{width:24px;height:24px}
+#loadout span{word-break:keep-all}
+}

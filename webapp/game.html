@@ -1,0 +1,78 @@
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>둘이섬 · 권능과 나라</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff9e9 radial-gradient(#eedecc 1px,transparent 1px) 0 0/18px 18px;color:#302941;font:600 15px 'Malgun Gothic',sans-serif;letter-spacing:-.5px}main{max-width:1080px;margin:auto;padding:0 22px 30px}button,input{font:inherit;color:inherit}button,.box,dialog{border:2.5px solid #302941;border-radius:14px;background:#fffdf4;box-shadow:0 4px #302941}button{font-weight:800;padding:10px 16px;cursor:pointer;transition:.12s}button:hover{filter:brightness(1.04);transform:translateY(-2px)}button:active{transform:translateY(3px);box-shadow:none}button:disabled{opacity:.52;cursor:default}header,.row,nav,.line{display:flex;align-items:center;gap:12px}header,.line{justify-content:space-between}header{height:94px}strong{font-size:30px;letter-spacing:-2px;font-weight:1000}small,.muted{font-size:13px;color:#776e80}header small{border-left:2px solid #decfbe;padding-left:15px}nav button{border:0;box-shadow:none;background:transparent;padding:10px}nav .on,.yellow{background:#ffda63;border:2px solid;box-shadow:0 3px #302941}canvas{image-rendering:pixelated}#world{position:relative;overflow:hidden;height:clamp(320px,35vw,402px);border-radius:22px;background:#8cdbff}#bg{width:100%;height:100%}.hud{position:absolute;top:16px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:center}.tag,.name{background:#fffdf4ed;border:2px solid;border-radius:20px;padding:7px 13px;font-size:13px}.name{display:inline-block;padding:4px 10px;white-space:nowrap;box-shadow:0 2px}.pet{position:absolute;bottom:14%;transform:translateX(-50%)!important;background:none;border:none;box-shadow:none;padding:0}.pet:after{content:'';position:absolute;width:80%;bottom:0;left:10%;height:12%;border-radius:50%;background:#47644563;z-index:-1}.pet canvas{display:block;width:clamp(96px,14vw,164px);animation:bob 1.8s infinite steps(3);transform-origin:bottom}.pet:hover canvas,.jump canvas{animation:hop .45s infinite alternate}#p1 canvas{animation-delay:-.7s}@keyframes bob{50%{transform:scaleY(.95) translateY(-3%)}}@keyframes hop{to{transform:translateY(-14%) rotate(6deg)}}#notice{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);width:max-content;max-width:95%;background:#312947ed;color:white;padding:8px 18px;border-radius:18px;font-size:14px;text-align:center}section{margin-top:22px}#tools{justify-content:space-between;flex-wrap:wrap}#tools button{flex:1;white-space:nowrap;background:#fffdf4}#tools button:last-child{background:#ffda63;flex:1.35}#cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}article{padding:18px 20px;cursor:pointer}article.active{background:#fff1e2;outline:3px solid #ff9066;outline-offset:-6px}article.active.blue{background:#e5f6ff;outline-color:#64bbed}h2,h3,p{margin:0}h2{font-size:22px}h3{font-size:17px}article canvas{width:57px}b{font-weight:900}.meter{height:12px;border:2px solid;border-radius:6px;overflow:hidden;background:#eee6dd;flex:1}.meter div{height:100%;box-shadow:inset 0 2px #ffffff69}.stat{display:flex;gap:10px;align-items:center;font-size:13px;margin-top:10px}.stat span{width:48px}.stat b{width:40px;text-align:right}.chosen{border-radius:9px;font-size:13px;padding:7px 10px;box-shadow:0 2px}#foot{margin-top:24px;font-size:13px;color:#776e80}dialog{padding:24px;width:min(430px,93vw);line-height:1.7}dialog::backdrop{background:#2620378c}dialog p{margin:14px 0}dialog input{width:100%;padding:9px}#enemy{display:none}#bossbar{width:40%;background:#fff9eb;padding:7px 14px;border:2px solid;border-radius:12px;font-size:13px}.heart{color:#ed5474}#sync{cursor:pointer}#modal button{margin:6px 3px}#tools canvas{width:25px;vertical-align:middle;margin-right:7px}
+@media(max-width:700px){main{padding:0 12px 24px}header{height:75px}strong{font-size:24px}header small{display:none}nav,.row{gap:6px}nav button{font-size:13px;padding:8px}#cards{gap:9px}article{padding:13px 9px}article canvas{display:none}h2{font-size:17px}.chosen{padding:5px;font-size:11px}small{font-size:11px}.stat{gap:4px;font-size:11px}.stat span{width:32px}.stat b{width:26px}.hud{top:10px;left:8px;right:8px}.tag,.name{font-size:11px;padding:5px 8px}#tools button{padding:10px 5px;font-size:13px}#tools canvas{display:block;margin:0 auto 5px}#notice{font-size:12px;padding:6px 9px}.pet{bottom:19%}.pet canvas{width:26vw}#foot{font-size:11px}#bossbar{width:54%}section{margin-top:16px}}
+
+.couple{display:flex;align-items:center;gap:14px;padding:13px 16px;background:#fff0ee;margin-bottom:19px}
+#ann{color:#9c3750;background:none;border:none;box-shadow:none;padding:3px 8px;white-space:nowrap;font-size:18px}
+#ann small{display:block;margin-top:5px;color:#a75b66}
+#notes{display:flex;gap:12px;flex:1;min-width:0}
+#notes button{flex:1;min-width:0;text-align:left;background:#fffaf7;border:1px solid #eacbc8;box-shadow:none;padding:10px 14px;border-radius:10px}
+#notes span{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;margin-top:4px;font-size:14px}
+#notes b{font-size:12px;color:#b84f66}
+.evo{width:100%;margin-top:13px;padding:7px;font-size:13px;border-radius:9px;box-shadow:0 2px}
+#result{font-weight:800;color:#a43a50;overflow-wrap:anywhere}
+#result.ok{color:#167354}
+#modal input{border:2px solid #b9aeba;border-radius:8px;min-width:0}
+#modal{max-height:88vh}
+#modal h2{margin-bottom:8px}
+#code{font:14px monospace}
+@media(max-width:700px){.couple{display:block;padding:8px;margin-bottom:14px}#ann{width:100%;font-size:16px}#ann small{display:inline;margin-left:10px}#notes{gap:6px;margin-top:5px}#notes button{padding:7px}#notes span{font-size:12px}.evo{font-size:11px;padding:7px 0}nav{gap:0}nav button{padding:7px 5px}header{height:64px}}
+
+#p0 canvas,#p1 canvas,#face0,#face1,#star,#details canvas{image-rendering:auto}
+#p0 canvas,#p1 canvas{width:clamp(145px,16vw,185px);margin-top:-4px}
+#p0,#p1{bottom:14%}
+#hearts{position:absolute;bottom:14px;right:16px;background:#ffe4ea;color:#943354;border-color:#302941;font-size:13px;padding:8px 13px}
+#notice{max-width:68%}
+#modal:has(.branches){width:min(510px,96vw);padding:16px 22px}
+.branches{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;text-align:center;gap:9px 2px}
+.twig{background:#f0ece7;border-radius:16px;position:relative;line-height:1.2;padding:2px 0}
+.twig.got{background:#ffe5de;box-shadow:inset 0 0 0 2px #ff998c}
+.twig canvas{display:block;width:74px;margin:auto}
+.twig:after{content:'';position:absolute;width:3px;height:10px;bottom:-10px;left:50%;background:#d97983}
+.join{text-align:center;font-size:20px;color:#ce5070;letter-spacing:3px}
+.finale{display:flex;gap:10px;align-items:center;font-size:13px;line-height:1.45}
+.finale canvas{width:37%;border-radius:12px}
+.finale button{font-size:12px;padding:6px}
+#photo{width:100%;border-radius:16px}
+#field{height:280px;background:#ffeadf;border-radius:16px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;touch-action:manipulation}
+#field .target,#field .trap{position:absolute;transform:translate(-50%,-50%);width:64px;height:64px;padding:0;border-radius:50%;font-size:33px;color:#ef426a;margin:0;line-height:1}
+#field .trap{color:#ac94dd}
+#score{text-align:center;margin:10px}
+.married .name{background:#ffe0e6}
+@media(max-width:700px){#p0 canvas,#p1 canvas{width:30vw;max-width:148px}#p0,#p1{bottom:19%}#hearts{bottom:auto;top:51px;left:50%;transform:translateX(-50%);right:auto;padding:5px 10px;font-size:12px}#notice{max-width:96%}#world.married #p0{left:64%!important}#world.married #p1{left:36%!important}.twig canvas{width:61px}.twig small{font-size:10px}#modal:has(.branches){padding:14px}.branches{font-size:13px}.join{letter-spacing:0}#modal .finale button{font-size:11px;padding:6px 5px}}
+
+main{display:flex;flex-direction:column;max-width:1680px;padding-inline:clamp(10px,2vw,34px)}
+header{height:clamp(62px,8vh,84px)}
+.couple{order:2;margin:18px 0 0}
+#world{height:clamp(340px,calc(100vh - 490px),680px)}
+#p0 canvas,#p1 canvas{width:min(20vw,clamp(162px,calc(50vh - 245px),330px))}
+#p0,#p1{bottom:15%}
+#foot{margin-top:17px}
+@media(min-width:701px) and (max-height:850px){
+ section{margin-top:14px}article{padding:10px 16px}.stat{margin-top:6px}article canvas{width:45px}.evo{margin-top:9px}
+ #world{height:clamp(316px,calc(100vh - 410px),445px)}
+ #p0 canvas,#p1 canvas{width:min(21vw,clamp(153px,calc(50vh - 205px),220px))}
+}
+@media(max-width:700px){
+ #world{height:clamp(322px,48vh,458px)}
+ #p0 canvas,#p1 canvas{width:min(37vw,175px);max-width:none}
+ #p0,#p1{bottom:17%}
+ #tools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+ #tools:has(button:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}
+ #tools button{padding-inline:0;font-size:clamp(11px,3vw,14px)}
+ header{height:60px}header strong{font-size:20px}#logo{width:26px!important}
+ nav button{padding:6px 4px;font-size:12px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ header{height:46px}#world{height:clamp(222px,calc(100vh - 116px),320px)}#p0 canvas,#p1 canvas{width:clamp(101px,calc(48vh - 55px),145px)}#p0,#p1{bottom:19%}#tools{margin-top:10px}#tools button{padding-block:6px}#notice{font-size:12px;padding:5px 10px}
+}
+</style>
+<main><header><div class=row><canvas width=12 height=11 id=logo style="width:36px"></canvas><strong>둘이섬</strong><small>권능 <span class=heart>♥</span> 나라</small></div><nav><button class=on onclick="info('home')">놀이방</button><button onclick="info('book')">진화 트리</button><button onclick="info('log')">기록장</button><button onclick="info('help')" aria-label="설정과 도움말">⚙</button></nav></header>
+<div class="box couple"><button id=ann onclick="editLove(-1)">권능 ♥ 나라</button><div id=notes></div></div>
+<div class=box id=world><canvas id=bg width=480 height=186></canvas><div class=hud id=hud></div>
+<button class=pet id=p0 onclick="pick(0)"></button><button class=pet id=p1 onclick="pick(1)"></button><div class=pet id=enemy></div><button id=hearts onclick="hearts()">♥ 하트 잡기</button><div id=notice aria-live=polite>섬에 도착하는 중…</div></div>
+<section id=tools class=row></section><section id=cards></section><div class=line id=foot><span id=sync onclick="info('help')"></span><span id=record></span></div></main>
+<dialog id=modal><div id=details></div><form method=dialog style="text-align:right"><button class=yellow>닫기</button></form></dialog>
+<script src="art.js"></script><script src="people.js?v=4"></script><script src="game.js?v=4"></script></html>
+

@@ -1,0 +1,57 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>둘이서 · 권능과 나라</title><link rel="stylesheet" href="home.css?v=two1"><link rel="stylesheet" href="nest.css?v=2"><link rel="stylesheet" href="spring/garden.css?v=203"><style>/* Shared navigation */
+.wrap{width:min(1140px,92%)}
+#nav{gap:clamp(16px,2.35vw,34px)}
+#nav .arcadeBtn{font:inherit;font-size:15px;font-weight:600;color:var(--rose);background:#fff2ed;border:1px solid #f2d9ce;padding:8px 15px;border-radius:22px;white-space:nowrap}
+#nav a:hover,#nav button:hover{color:#92384c}
+:focus-visible{outline:3px solid #ae5666;outline-offset:3px}
+.panorama{border-radius:22px}
+.todayRow{gap:16px;margin:18px 0}
+.todayRow>*,.quick a{border-radius:17px;box-shadow:none}
+.quick{gap:16px}
+.quick a{padding:14px 18px}
+.quick svg{width:48px}
+.quick b{font-size:17px}
+#nest.inGarden .title{margin:34px auto 14px;max-width:940px}
+#nest.inGarden .skybar{justify-content:flex-end}
+#nest.inGarden .garden{border-radius:18px}
+.arcade{width:min(440px,94vw);padding:28px;max-height:90dvh}
+.arcade h2{margin:0 0 17px}
+.arcadeList{display:grid;gap:10px}
+.arcadeList a{display:flex;align-items:center;gap:16px;border:1px solid var(--line);background:#fffdfa;border-radius:15px;text-align:left;padding:10px;color:#46362e}
+.arcadeList a:hover{background:#fff4ed;border-color:#e6beac}
+.arcadeList a>span:last-child{margin-left:auto;padding-right:8px;color:var(--rose);font-size:22px}
+.arcadeList b{font-size:17px}
+.arcadeList small{display:block;font-size:13px;margin-top:3px;color:#78635b}
+.gameArt{height:62px;width:62px;border-radius:12px;display:grid;place-items:center;flex:none;background:#faebdc}
+.gameArt svg{width:52px}
+.gameArt.two{background:#fff0bd}
+.gameArt.piggy{background:#192135 url(../piggy/doll.png) center/contain no-repeat}
+.gameArt.forest{background:#ddedca url(../forest/folk.png) left top/300% 200% no-repeat}
+@media(min-width:921px){.panorama{aspect-ratio:3.25}.instant{transform:rotate(3deg)}}
+@media(max-width:1040px){#nav{gap:16px}.quick a{padding:13px}.todayRow,.quick{gap:10px}}
+@media(max-width:920px){#nav{gap:6px;justify-content:space-between}#nav .arcadeBtn{font-size:14px;padding:6px 11px}.bar{padding-top:9px}.quick svg{width:37px}}
+@media(max-width:680px){
+ #nav{gap:0}#nav a,#nav .arcadeBtn{font-size:clamp(12px,3.35vw,15px)}#nav .arcadeBtn{padding:5px 9px}
+ .panorama{min-height:0;height:clamp(270px,78vw,365px);border-radius:16px}
+ .dedication{top:7%;height:63%}.instant{width:40%;top:9%}
+ .inkBtns{top:112%;left:1%;width:187%}.inkBtns button{padding:10px 15px}
+ .todayRow{margin:12px 0}.todayRow>*,.todayRow #together{padding:16px}
+ .todayRow h2,.todayRow .now h2{font-size:18px}
+ #daily p{font-size:18px;margin:11px 0}
+ .quick a{padding:12px 9px}.quick b{font-size:15px}
+ #nest.inGarden .title{margin:24px 0 10px}
+ .arcade{padding:20px}.arcadeList a{gap:10px}.gameArt{width:50px;height:50px}.gameArt svg{width:44px}.arcadeList b{font-size:15px}.arcadeList small{font-size:12px}
+}
+@media(min-width:500px) and (max-width:680px){.instant{width:34%;left:58%;top:5%}}
+@media(max-width:356px){.todayRow>*,.todayRow #together{padding:14px 11px}.inkBtns button{padding:9px 12px}}
+@media(prefers-reduced-motion:reduce){.instant,.quick a{transition:none}}
+</style></head>
+<body><header><div class="wrap bar"><a class="brand" href="#home"><svg viewBox="0 0 54 44" width="46" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="18" cy="26" r="13"/><circle cx="35" cy="26" r="13"/><path fill="currentColor" stroke="none" d="M27 14L20 7C16 1 24 -2 27 3C30 -2 38 1 34 7Z"/></svg>둘이서</a><nav id="nav" aria-label="주 메뉴"></nav><div class="headTools"><button id="listen"></button><button id="settings" aria-label="우리 설정" title="우리 설정"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5 10 2h4l1 3 2 1 3-.4 2 3.5-2 2.3v2l2 2-2 3.5-3-.6-2 1-1 3h-4l-1-3-2-1-3 .6-2-3.5 2-2v-2L2 9l2-3.5L7 6Z"/><circle cx="12" cy="12" r="3.4"/></svg></button></div></div></header>
+<main id="view" class="wrap"></main>
+<footer>권능 <span>♥</span> 나라</footer>
+<dialog id="box"><button id="close" aria-label="닫기">×</button><div id="inside"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="cottage.js"></script><script src="residents.js"></script><script src="home.js?v=paper3667bbf8f1f62e"></script><script src="nest.js?v=tidy1"></script><script src="spring/questions.js?v=203"></script><script src="spring/notes.js?v=203"></script><script src="spring/homepage.js?v=tidy1"></script></body></html>
+
+
+

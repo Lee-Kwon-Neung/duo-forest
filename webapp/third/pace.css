@@ -1,0 +1,41 @@
+.chatPaper{width:min(100%,510px);margin:auto;padding:4px;color:#30283c;text-align:left}
+.chatCard{border:2px solid #31293a;border-radius:22px;background:radial-gradient(#e8e0ce 1px,transparent 1.2px) 0 0/16px 16px,#fffcf2;box-shadow:0 5px #35293e;overflow:hidden;cursor:pointer;touch-action:manipulation}
+.chatHead,.chatScene,.bubble,#chatFoot{display:flex;align-items:center;gap:10px}
+.chatHead{padding:7px 16px;justify-content:space-between;background:#352d43;color:white;font-size:14px;height:42px}
+#skipLines{background:none;color:#ffe593;border:0;box-shadow:none;padding:2px;margin:0;font-size:13px}
+.chatScene{padding:12px 6%;border-bottom:2px dashed #decfba;background:#fff4d7;gap:18px}
+.chatScene :is(.plate,.firstSketch){display:block;width:clamp(58px,12vh,100px);height:auto;aspect-ratio:1;margin:0;object-fit:contain;border-radius:15px;flex:none}
+.chatScene h2{font-size:clamp(17px,4vw,23px);margin:0 0 4px;color:#31283d}
+.chatScene small,.evoTag{display:block;font-size:13px;color:#675673}
+.evoTag{color:#a33e36}
+#bubbles{height:clamp(258px,40vh,332px);display:grid;grid-template-rows:repeat(4,1fr);padding:6px 4%}
+.bubble.b1{flex-direction:row-reverse}
+.bubble canvas{width:clamp(38px,6.5vh,54px);height:auto;aspect-ratio:1;border-radius:50%;background:white;border:1px solid #b1a390}
+.bubble>div{padding:7px 13px;border-radius:3px 16px 16px 16px;border:1.5px solid #43394c;background:#ffe595;font-size:clamp(14px,2.15vh,17px);line-height:1.32;font-weight:bold;box-shadow:0 2px #43394c}
+.b1>div{border-radius:16px 3px 16px 16px;background:#b6f2df}
+.bubble b{display:block;color:#854222;font-size:11px}
+.b1 b{color:#156155}
+.chosenTalk b:after{content:' ♥'}
+.bubble.current{animation:chatPop .2s ease-out}
+@keyframes chatPop{from{opacity:.25;transform:translateY(6px)}}
+#chatFoot{flex-direction:column;justify-content:flex-end;min-height:110px;padding:9px 4% 15px;gap:9px}
+#chatFoot button{margin:0;font-size:15px;min-height:42px;width:100%;padding:6px}
+#chatFoot .answers{display:flex;width:100%;margin:0;gap:7px}
+#chatFoot .answers button{font-size:clamp(11px,3.3vw,14px);padding:3px;min-height:36px}
+@media(max-height:610px){.chatScene{padding:5px 4%}.chatScene :is(.plate,.firstSketch){width:48px}#bubbles{height:218px}.bubble>div{padding:4px 9px}.chatHead{height:32px}#chatFoot{min-height:98px;padding:6px 4% 10px}}
+@media(max-height:460px) and (min-width:610px){.chatPaper{width:min(100%,790px)}.chatCard{display:grid;grid-template-columns:42% 58%}.chatHead{grid-column:span 2}.chatScene{grid-column:1;grid-row:2;flex-direction:column;justify-content:center;text-align:center}.chatScene :is(.plate,.firstSketch){width:74px}#bubbles{grid-column:2;grid-row:2/4;height:100%;min-height:218px}#chatFoot{grid-column:1;grid-row:3}}
+@media(max-height:460px) and (min-width:540px){
+ #screen:has(.chatCard){padding:3px 6px 8px}
+ #screen .chatPaper{padding:0;width:min(100%,800px)}
+ .chatCard{display:grid;grid-template-columns:44% 56%}
+ .chatHead{grid-column:span 2;height:28px}
+ .chatScene{grid-column:1;grid-row:2;flex-direction:row;justify-content:center;text-align:left;gap:7px;padding:4px}
+ .chatScene :is(.plate,.firstSketch){width:clamp(44px,17vh,72px)}
+ .chatScene h2{font-size:16px}
+ .chatScene small,.evoTag{font-size:11px}
+ #bubbles{grid-column:2;grid-row:2/4;height:100%;min-height:200px}
+ #chatFoot{grid-column:1;grid-row:3;padding:4px 3% 9px;min-height:92px}
+ #chatFoot .answers button{font-size:11px}
+ .bubble>div{font-size:13px}
+}
+@media(max-width:360px){.bubble>div{padding:5px 8px;font-size:13px}.bubble{gap:4px}#chatFoot .answers button{font-size:11px}}

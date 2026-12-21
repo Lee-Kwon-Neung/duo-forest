@@ -1,0 +1,46 @@
+.kitPick,.traitGrid,.attach,.fork3,.roadLine,.twin{display:flex;justify-content:center;gap:9px;margin:10px 0}
+#screen .kitPick button{flex:1;background:#ddf3e6;padding:8px 3px;font-size:14px}
+#screen .kitPick button+button{background:#ffebaa}
+.traitGrid{flex-wrap:wrap}.traitGrid button{width:44%;padding:10px 5px}.traitGrid small{margin:2px}
+.attach{display:grid;grid-template-columns:repeat(4,1fr)}
+#screen .attach button{padding:9px 1px;font-size:15px}
+.tinkering>.badgeArt{width:72px;height:72px}.tinkering .row button{font-size:14px}
+.tinkering h3{margin:10px}
+.roadLine{gap:4px;align-items:center}.roadLine i{border:1.5px solid #4d3346;border-radius:100%;font:700 13px/26px Georgia;background:#fffcdf;width:27px}.roadLine .past{background:#94dabe}.roadLine .ahead{background:#ffbd61}
+#screen .fork3 button{width:47%;max-width:265px;display:flex;align-items:center;flex-direction:column;gap:5px;padding:10px;background:#fff7da;justify-content:start}
+.fork3 .plate{width:100%;max-width:175px}.fork3 strong{font-size:15px;color:#9b3939;border-top:1px dashed #b99358;padding-top:9px;width:100%}.fork3 small{margin:0}
+#screen .twin canvas{width:38%;height:auto}
+.storyVisual{text-align:center}.storyVisual small{margin-top:15px;display:block;line-height:1.5;font-size:14px}
+.thirdTale .talk3{font-size:14px;line-height:1.48;padding:7px 10px;border:1px solid #ebc69b;margin:6px 20px 6px 0;background:#ffedba;border-radius:3px 13px 13px}
+.talk3 span{display:inline-block;font-size:12px;font-weight:900;margin-right:7px;color:#87401c}
+.thirdTale .side1{background:#e5f6f0;border-color:#acd8cd;margin:6px 0 6px 20px;border-radius:13px 3px 13px 13px}.side1 span{color:#29685b}
+.thirdTale .said{box-shadow:0 0 0 1.6px #805433}
+.thirdTale .talk3{animation:popTalk .35s ease-out backwards}
+.thirdTale .talk3:nth-of-type(3){animation-delay:.18s}.thirdTale .talk3:nth-of-type(4){animation-delay:.36s}.thirdTale .talk3:nth-of-type(5){animation-delay:.54s}
+@keyframes popTalk{from{opacity:0;translate:0 8px}}
+.cut3{background-image:url(ascend.webp);background-size:400% 300%;width:min(190px,40vw);aspect-ratio:1;margin:0 auto}
+.firstSketch{width:100%;max-height:29vh;object-fit:contain;border:6px solid white;box-shadow:0 3px 9px #33112530;transform:rotate(-2deg)}
+.roll3{animation:rise3 2s ease-out;font-size:15px;margin:16px 0}
+@keyframes rise3{from{opacity:0;transform:translateY(18px)}}
+@media(max-width:650px) and (orientation:portrait){
+#screen .thirdTale section{padding:15px;gap:8px}
+.storyVisual{display:flex;gap:14px;align-items:center;width:100%}.thirdTale .storyVisual .plate{width:min(15dvh,34%);flex:none}
+.storyVisual small{font-size:13px;margin:0;text-align:left}
+.thirdTale .talk3{font-size:13px;padding:6px 8px;margin-block:5px}
+#screen .thirdTale p{font-size:13px;margin:5px 0}
+#screen .kitPick button{font-size:12px;padding:6px 2px}
+#screen .traitGrid button{font-size:15px;padding:7px 4px}.traitGrid small{font-size:12px}
+#screen .fork3 button{font-size:15px;padding:8px 5px}.fork3 small{font-size:12px}
+#screen .tinkering h2{font-size:20px}
+}
+@media(prefers-reduced-motion:reduce){.roll3,.thirdTale .talk3{animation:none}}
+
+.branchMap{width:100%;max-width:560px;height:44px;display:block;margin:-4px auto -10px}.journey3 .fork3{margin-top:8px}
+@media(max-height:700px){.branchMap{height:28px}#screen .kitPick{margin:5px 0}}
+
+.thirdTale .talk3{position:relative;min-height:42px;padding-left:46px;margin-right:11px}
+.thirdTale .side1{padding-left:10px;padding-right:46px;margin-left:11px;margin-right:0}
+.talk3 canvas{position:absolute;left:2px;top:50%;transform:translateY(-50%);width:42px;height:42px}
+.side1 canvas{left:auto;right:2px}
+@media(max-height:760px){.thirdTale .talk3{font-size:12px;line-height:1.35;padding-block:5px;margin-block:4px}.thirdTale .storyVisual .plate{width:min(12dvh,32%)}.thirdTale .storyVisual small{font-size:12px}.thirdTale .leaf{font-size:12px}}
+@media(min-width:651px){.thirdTale .storyVisual .plate{width:100%}}

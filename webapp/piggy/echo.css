@@ -1,0 +1,45 @@
+.tools,.trialbuttons{bottom:12px;display:flex;gap:6px}.tools button,.trialbuttons button{font-size:14px;padding:10px 14px}.tools~.interact{bottom:66px}.trialbuttons button{min-width:54px}.talk canvas.cameo{background:#403333;width:80px!important;height:80px!important}.folio{position:absolute;inset:0;margin:auto;pointer-events:auto;max-height:83%;width:min(94%,490px);height:max-content;overflow:auto;padding:0 18px 22px;background:repeating-linear-gradient(0deg,#a77d4a20 0 1px,transparent 1px 30px),linear-gradient(103deg,#c3a278,#f1deb3 6%,#ebd1a2 95%,#b49468);color:#392a26;border:4px double #644630;font:600 15px/1.55 serif;box-shadow:0 25px 100px #000c;animation:turn .24s ease-out;transform-origin:left center;word-break:keep-all}.folio,.folio *{touch-action:pan-y;overscroll-behavior:contain}.folio header{display:flex;position:sticky;top:0;background:#e6cd9f;padding:9px 0;z-index:1;gap:3px}.folio header button{flex:1;margin:0;padding:10px 1px}.folio button{padding:9px 11px;margin:3px;font-size:14px;background:#f0dbae;color:#492c24;box-shadow:none;border-color:#886444}.folio button:hover,.folio .sel,.room button:first-of-type{color:#ffe9bb;background:#642d2d}.folio svg{width:100%;max-height:180px;fill:#552b1d;font:700 11px serif}.folio p{margin:10px 0}.recipe{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px dashed #987e57;font-size:13px}.recipe b{color:#8f3124;font-size:16px}.room{text-align:center;padding:18px}.stitches{position:absolute;left:50%;top:51%;transform:translate(-50%,-50%)}.stitches button{position:absolute;transform:translate(-50%,-50%);border-radius:50%;width:36px;height:36px;padding:0}.stitches .lit{background:#cf943e;color:#17141a}@keyframes turn{from{transform:perspective(800px) rotateY(-32deg);opacity:.35}}
+@media(max-width:440px),(max-height:490px){.talk canvas.cameo{width:58px!important;height:58px!important}.tools button{padding:9px 10px}.tools~.interact{bottom:59px}.folio{max-height:78%;top:40px}.trialbuttons{bottom:5px}.trialbuttons button{padding:7px 11px}.stitches button{width:29px;height:29px}}
+
+/* Dialogue stage */
+#ui .talk{
+ --size:clamp(148px,min(23vw,27vh),218px);
+ --gold:#e2bd79;
+ position:absolute;bottom:max(5%,env(safe-area-inset-bottom));width:min(91%,820px);min-height:calc(var(--size) - 10px);
+ display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:9px;
+ padding:21px 32px 20px calc(var(--size) + 38px);text-align:left;
+ border:1px solid #b09464;border-radius:10px;
+ background:radial-gradient(ellipse at 15% 0%,#26384780,transparent 75%),linear-gradient(118deg,#111e29fa,#0b101cfb 78%);
+ box-shadow:0 20px 44px #000b,inset 0 0 0 4px #10151e,inset 0 0 0 5px #99784d55;
+ font-weight:500;color:#fff1da;letter-spacing:-.02em;
+}
+#ui .talk:active{translate:none}
+#ui .talk .cameo{
+ position:absolute;top:auto;bottom:12px;left:16px;transform:none;
+ width:var(--size)!important;height:var(--size)!important;
+ border:1px solid #f4d79a;border-radius:49% 49% 13px 13px;
+ box-shadow:0 0 0 4px #111624,0 0 0 5px #ae8957,0 8px 18px #030716b0;
+ background:#0c1b24;animation:arrive .26s ease-out
+}
+#ui .talk b{display:flex;align-items:center;gap:12px;position:static;border:none;padding:0;background:none;color:var(--gold);font:700 19px/1.35 "Malgun Gothic",sans-serif;letter-spacing:.08em}
+#ui .talk b:after{content:'';height:1px;flex:1;background:linear-gradient(90deg,#bc90557a,transparent)}
+#ui .talk .words{font-size:clamp(16px,2.1vw,21px);line-height:1.65;min-height:3.3em;word-break:keep-all;overflow-wrap:anywhere;animation:arrive .18s ease-out}
+#ui .talk small{display:flex;gap:6px;align-items:center;justify-content:flex-end;font-size:12px;margin:0;color:#dcc7aa}
+#ui .talk em{width:6px;height:6px;transform:rotate(45deg);border:1px solid #ae8957}
+#ui .talk em.past{background:#dab678}
+#ui .talk small span{margin-left:8px}
+#ui .talk small span:after{content:' ▸';color:#f4c87a}
+@keyframes arrive{from{opacity:.55;translate:0 4px}}
+@media(max-width:610px) and (min-height:501px){
+ #ui .talk{--size:clamp(116px,min(37vw,19vh),166px);padding:17px 21px 16px;gap:12px;bottom:4%;min-height:168px}
+ #ui .talk .cameo{bottom:calc(100% - 53px);left:18px;border-radius:50%}
+ #ui .talk b{margin-left:calc(var(--size) + 8px);font-size:17px;min-height:39px}
+ #ui .talk .words{font-size:16px}
+}
+@media(max-height:500px){
+ #ui .talk{--size:clamp(84px,26vh,124px);padding:11px 19px 12px calc(var(--size) + 28px);bottom:3%;gap:4px;min-height:110px;max-width:93%}
+ #ui .talk .cameo{left:11px;bottom:8px}
+ #ui .talk .words{font-size:14px;min-height:2.9em;line-height:1.45}
+ #ui .talk b{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){#ui .talk .words,#ui .talk .cameo{animation:none}}

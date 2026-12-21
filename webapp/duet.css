@@ -1,0 +1,18 @@
+.tabs104,.answers{display:flex;gap:5px;margin:7px 0;justify-content:center}
+#screen .tabs104 button,#screen .answers button{margin:0;padding:8px 2px;font-size:14px;flex:1;border:2px solid #512d30;box-shadow:0 2px #512d30}
+#screen .answers button{font-size:13px}
+#screen .answers button[aria-pressed=true]{background:#ffdc77;box-shadow:inset 0 0 0 2px #fff2ae,0 2px #512d30}
+#screen .answers button:nth-child(2)[aria-pressed=true]{background:#9ceadf}
+#screen .kit .starterGrid button:hover img{animation:salute104 .7s ease both}
+@keyframes salute104{40%{transform:rotate(-18deg) translateY(-5px)}75%{transform:rotate(8deg)}}
+@media(max-width:680px){#screen .tabs104 button,#screen .answers button{font-size:12px;padding:7px 1px}.storybook .plate{width:min(24dvh,58%)}#screen .kit .starterGrid{margin:6px 0;gap:5px}}
+@media(max-height:740px){#screen .kit .starterGrid img{width:34px;height:34px}#screen .kit .starterGrid button{padding:2px;font-size:12px}.storybook .plate{width:min(21dvh,48%)}}
+@media(max-height:520px) and (orientation:landscape){.storybook .plate{width:100%}#screen .answers button{font-size:12px;padding:4px}}
+@media(prefers-reduced-motion:reduce){#screen .kit .starterGrid button:hover img{animation:none}}
+
+.tryOn{display:flex;align-items:center;justify-content:center;gap:6px;background:linear-gradient(110deg,#fff1c5cf,#fffff9b8);border-radius:15px;border:1px solid #89512f59}
+.tryOn canvas{width:min(49%,228px);aspect-ratio:2}
+#screen .kit .tryOn h2{margin:4px 0 0;font-size:clamp(18px,2.1vw,23px)}
+#screen .kit .tryOn .identity{gap:4px;margin:7px 0 6px}
+#screen .kit .tryOn button{padding:7px 11px;font-size:14px}
+@media(max-height:710px){.tryOn canvas{max-width:132px}#screen .kit .tryOn button{padding:4px 9px}#screen .kit .tryOn h2{font-size:17px}}

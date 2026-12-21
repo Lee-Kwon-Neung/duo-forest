@@ -1,0 +1,14 @@
+# Preserve the deployed bytes on Windows.
+* -text
+*.js diff
+*.cjs diff
+*.jsp diff
+*.css diff
+*.html diff
+*.md diff
+*.bat diff
+*.wav binary
+*.mp3 binary
+*.blend binary
+*.png binary
+*.webp binary

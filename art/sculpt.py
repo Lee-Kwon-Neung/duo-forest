@@ -37,7 +37,7 @@ for j,name in enumerate(['lion','bun','pig','cat','crab','fruit','dog']):
  if j==0:
   for k in range(24):
    t=k*pi/12;size=.84+.046*sin(7*t)
-   add(['e86a23','f89738','bc4320','ffb23d'][k%4],-size*sin(t),1.39+size*cos(t),-.16,.128,.225,.177,t-.48,tip=.42)
+   add(['e86a23','f89738','bc4320','ffb23d'][k%4],-size*sin(t),1.39+size*cos(t),-.16,.145,.216,.206,t-.35,tip=.52,n=14)
   for k in [-1,1]:
    add('ffbc51',k*.48,1.83,.252,.161,.179,.095)
    add('ac4c2a',k*.48,1.83,.325,.096,.11,.054)
@@ -74,6 +74,42 @@ for j,name in enumerate(['lion','bun','pig','cat','crab','fruit','dog']):
  for i in [-1,1]:add(c,i*.1,.82,.451,.143,.084,.061,.36*i)
  add(gold,0,.818,.508,.073,.072,.053)
  add('995432',0,.62,-.373,.363,.355,.212)
+ # Tailored hems and a distinct clasp on each travelling coat
+ trim=['ffc857','ffe7c4','ffcf90','7fd9ce','ffedbd','b3de67','e4bcff'][j]
+ for k in range(16):
+  t=2*pi*k/16
+  add(trim,.36*sin(t),.488+.013*cos(4*t),-.024+.36*cos(t),.043,.019,.024,ry=t,n=6)
+ for k in [-1,1]:
+  add(trim,.14*k,.75,.395,.059,.155,.038,-k*.8,tip=.38,n=10)
+ add('6c373b',0,.671,.45,.113,.121,.042,n=12)
+ add(gold,0,.68,.475,.103,.108,.03,n=12)
+ add(['16a598','fc638f','5ac8ee','126e89','d14720','96ae26','b974b4'][j],0,.68,.497,.067,.074,.028)
+ add('fffbdf',-.018,.704,.523,.016,.017,.007,n=6)
+ if j==0:
+  for k in [-1,1]:
+   for i in range(4):
+    add('ffc76b',k*(.603+.04*sin(i)),1.13+.132*i,.276,.061,.168,.094,-k*(.38+i*.13),tip=.67)
+   add('ba3832',k*.271,.836,.278,.155,.108,.17,rz=.36*k)
+  for i in range(8):
+   t=i*.785
+   add('ffe69e',.47+.063*cos(t),2.093+.063*sin(t),.216,.017,.017,.011,n=6)
+ if j==1:
+  for k in [-1,1]:
+   add('c84263',k*.133,.829,.49,.132,.087,.045,rz=k*.34,tip=-.34)
+   add('ff8391',k*.152,.83,.523,.077,.045,.024,rz=k*.34)
+ if j==2:
+  for k in [-1,1]:
+   for i in range(3):add('fff8db',k*(.38+i*.058),.67+i*.055,-.32,.057,.16-.02*i,.077,-k*.58,tip=.52)
+ if j==3:
+  add('89e0d8',0,.681,.536,.078,.038,.012)
+  add('62c3cf',-.079,.681,.536,.026,.041,.011)
+ if j==4:
+  for i in range(5):add(milk,.118*(i-2),.48,.337-.024*(i-2)**2,.072,.061,.044)
+ if j==5:
+  for k in [-1,1]:add('659437',k*.125,.747,.46,.066,.131,.04,-k*.92,tip=.64)
+ if j==6:
+  for i in range(9):
+   t=(i-4)*.34;add('fff6df',.367*sin(t),.82,.42*cos(t),.077,.081,.071,n=8)
  add('e09a48',0,.732,-.545,.337,.151,.091)
  finish()
 start('grove')
@@ -90,5 +126,6 @@ for i in range(3):
  x=i*.115-.12;y=.32+.11*sin(i*4);add('669345',x,y*.5,0,.014,y*.5,.014,n=6);bloom(x,y,0,.075,['ffde7e','fffdeb','ff9396'][i])
 finish()
 (root.parent/'webapp/forest/diorama/sculpt.js').write_text('const Sculpt50='+json.dumps(kit,separators=(',',':'))+';',encoding='utf8')
+bpy.context.preferences.filepaths.save_version=0
 bpy.ops.wm.save_as_mainfile(filepath=str(root/'Fable.blend'))
 

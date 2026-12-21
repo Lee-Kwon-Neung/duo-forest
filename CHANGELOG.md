@@ -29,3 +29,5 @@
 - 최초 연동 검증 후 tools/sync.cjs, setup.bat에 Windows 사용자별 인증 파일 보호와 재사용을 적용했다. README.md와 AGENTS.md에 Muse 클라우드 인수인계 방법을 추가했다.
 - 2026-12-21 저장소 공개로 인한 동기화 차단을 해결하기 위해 tools/sync.cjs에서 Lee-Kwon-Neung/duo-forest만 공개 예외로 허용하고 전송 전 경고를 추가했다. README.md에 공개 접근 방법을 반영했다.
 - 2026-12-21 빠른 진행을 완화하기 위해 webapp/forest/diorama/play.js에서 세계 시간과 조작 시간을 분리했다. forest/index.html의 스크립트 캐시 버전도 변경했다.
+- 2026-12-21 디오라마 시각 개선. art/sculpt.py, Fable.blend, sculpt.js에서 7종 의상과 갈기를 정교화했다. atelier.js, world.js, fable.js, canopy.js, flow.js 및 forest/index.html에 재질·광원·연못 반사와 시야 보정을 적용했다. 털의 점 노이즈와 겹친 나무로 주인공이 가려지는 문제를 줄였다.
+- 2026-12-21 동기화 중단 해소. 원격 99f1afc의 플레이테스트 수정과 로컬 디오라마 패치를 백업 후 결합했다. world.js의 모바일 설정과 재질, forest/index.html의 HUD와 스크립트 로딩을 함께 유지했다.

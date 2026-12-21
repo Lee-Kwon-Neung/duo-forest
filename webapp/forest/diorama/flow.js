@@ -395,17 +395,23 @@ const Flow=(()=>{
  let b=o.body,hidden=false
  for(let c of targets){
  let x=a.x-c.x,z=a.z-c.z,front=x*Math.sin(yaw)+z*Math.cos(yaw),side=Math.abs(x*Math.cos(yaw)-z*Math.sin(yaw))
- if(front>.1&&front<5.5&&side<(a.kind==='cottage'?2:1.42)*(a.size||1)){hidden=true;arrows.set(c,clock)}
+ if(front>.1&&front<5.5&&side<(a.kind==='cottage'?2:1.42)*(a.size||1)){if(c===targets[0])hidden=true;arrows.set(c,clock)}
  }
  let materials=faded.get(o)
  if(hidden&&!materials){
  let copy=new Map()
  b.traverse(n=>{if(n.isMesh&&n.material&&!Array.isArray(n.material)&&n.material!==shade){
- let m=n.material;if(!copy.has(m)){let c=m.clone();c.transparent=true;c.depthWrite=false;copy.set(m,c)}
+ let m=n.material;if(!copy.has(m)){let c=m.clone();c.userData.veilBase=[m.transparent,m.opacity,m.depthWrite];c.transparent=true;c.depthWrite=false;copy.set(m,c)}
  n.material=copy.get(m)}})
  materials=[...copy.values()];faded.set(o,materials)
  }
- if(materials)for(let m of materials){m.opacity+=( (hidden?.18:1)-m.opacity)*min(1,dt*14);m.depthWrite=!hidden}
+  if(materials)for(let m of materials){
+  // Many layers of foliage used to accumulate until the player disappeared.
+  const [transparent,opacity,depth]=m.userData.veilBase;const target=hidden?(b.leaves ? .014 : .055)*opacity:opacity
+  m.opacity+=(target-m.opacity)*min(1,dt*18)
+  m.depthWrite=!hidden&&depth
+  if(Math.abs(m.opacity-opacity)<.005&&!hidden){m.opacity=opacity;m.transparent=transparent}else m.transparent=true
+ }
  }
  function visuals(t,dt){
  clock=t;let open=!Wild.inside()&&!S.r2.belly

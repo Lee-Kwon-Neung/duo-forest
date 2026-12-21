@@ -168,7 +168,7 @@ function load(){
  for(let n of c){let a=lut[n]??=new T.Color('#'+n);co.push(a.r,a.g,a.b)}
  g.setAttribute('position',new T.Float32BufferAttribute(v,3));g.setAttribute('color',new T.Float32BufferAttribute(co,3));g.setIndex(i);g.computeVertexNormals()
  }
- scene.add(root);landscape();woodwork();startUI()
+ Atelier.ground(gardenFloor.material);scene.add(root);landscape();woodwork();startUI()
 }
 function dress(o,a){
  let b=o.body,h=b.head,g=o.fable={},j=a.kind
@@ -312,7 +312,7 @@ function woodwork(){
   g.fillStyle='#f7cd9385';g.beginPath();g.arc(0,0,1.87,0,TAU);g.fill()
   g.strokeStyle='#bd694665';g.lineWidth=.037;g.beginPath();g.arc(0,0,1.65,0,TAU);g.stroke()
   for(let i=0;i<16;i++){g.rotate(TAU/16);g.fillStyle=i%2?'#fff5c499':'#ca7b4666';g.beginPath();g.moveTo(0,1.58);g.lineTo(-.16,1.12);g.lineTo(0,.73);g.lineTo(.16,1.12);g.closePath();g.fill()}
- });patch.anisotropy=4;plane(18.29,18.29,new T.MeshLambertMaterial({map:patch,transparent:true,depthWrite:false}),0,.032,0,root)
+ });patch.anisotropy=4;plane(18.29,18.29,Atelier.ground(new T.MeshLambertMaterial({map:patch,transparent:true,depthWrite:false})),0,.032,0,root).receiveShadow=true
  let grass=new T.PlaneGeometry(1,1,1,2),col=new T.Color(),tmp=new T.Object3D()
  let gm=new T.MeshLambertMaterial({side:T.DoubleSide})
  gm.onBeforeCompile=s=>{s.uniforms.tw=time50;s.vertexShader='uniform float tw;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nfloat h=position.y+.5; transformed.x*=(1.-.87*h);transformed.x+=h*h*(.54*sin(tw*1.9+instanceMatrix[3].x*.63+instanceMatrix[3].z*.26)+.14);')}
@@ -326,7 +326,7 @@ function woodwork(){
  }
  let light=texture(256,(g,N)=>{let grad=g.createLinearGradient(0,0,256,0);grad.addColorStop(0,'#fff6ac00');grad.addColorStop(.4,'#fff2ac32');grad.addColorStop(.77,'#ffebaa0e');grad.addColorStop(1,'#ffeaaa00');g.fillStyle=grad;g.fillRect(0,0,N,N)})
  lightShaft=grp(root)
- for(let i=0;i<5;i++){let p=add(lightShaft,new T.Mesh(new T.PlaneGeometry(i%2?1.4:.58,10),new T.MeshBasicMaterial({map:light,opacity:.55,transparent:true,blending:T.AdditiveBlending,depthWrite:false})));p.position.set(i*1.68-4,3,i%2?-2:0);p.rotation.z=-.58}
+ for(let i=0;i<5;i++){let p=add(lightShaft,new T.Mesh(new T.PlaneGeometry(i%2?1.4:.58,10),new T.MeshBasicMaterial({map:light,opacity:.75,transparent:true,blending:T.AdditiveBlending,depthWrite:false})));p.position.set(i*1.68-4,3,i%2?-2:0);p.rotation.z=-.58}
  pondBun=add(root,rig('bun'));pondBun.scale.set(.51,.12,.51);pondBun.rotation.x=PI/2;part(pondBun,0xffefce,0,2,0,.126,.49,.111)
  mirage=grp(root)
  for(let i=0;i<7;i++){let a=part(mirage,0x443152,0,0,0,.5,.017,.423);a.material.transparent=true;a.material.opacity=.58}
@@ -334,7 +334,7 @@ function woodwork(){
 function breeze(t){
  time50.value=t
  for(let [i,o] of flags.children.entries())o.rotation.x=.16+.34*sin(t*2.3+i*.73)
- lightShaft.visible=hour()>6&&hour()<17&&S.weather==='sun';lightShaft.position.set(me.x+sin(t*.41),0,me.z-1)
+ lightShaft.visible=hour()>6&&hour()<17&&S.weather==='sun';lightShaft.position.set(focus.x+sin(t*.41)*.32,0,focus.z-1)
  pondBun.visible=real(by(1))&&dist(by(1),pond)<7;pondBun.position.set(6+sin(t*.7),.211,-4.8)
  for(let [i,m] of mirage.children.entries()){let a=by(i);m.visible=real(a)&&a.sleep>S.time;if(m.visible)m.position.set(a.x+sin(t+i)*1.8,.061,a.z+cos(t+i))}
  if(S.r2.birth){
@@ -437,7 +437,7 @@ function landscape(){
  for(let k=-1;k<2;k++)part(w,0x55934d,k*.08,.21,.06*k,.045,.28+R()*.22,.046).rotation.z=k*.34
  if(i%2)part(w,0xb35a39,0,.59,0,.063,.166,.056)
  }
- water=add(root,new T.Mesh(new T.CircleGeometry(3.42,72),new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{tm:sceneClock},vertexShader:'varying vec2 q;void main(){q=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 q;uniform float tm;void main(){vec2 p=q-.5;float w=length(p);float v=sin(126.*p.y+4.*sin(33.*p.x+tm)+tm*2.);float m=smoothstep(.94,1.,v)*smoothstep(.22,.75,cos(37.*p.x+tm));float edge=smoothstep(.43,.5,w);gl_FragColor=vec4(mix(vec3(.15,.65,.72),vec3(.65,.96,.82),edge)+vec3(.45*m+.18*smoothstep(.96,1.,sin(152.*w+tm*2.))),.53);}' })))
+ water=add(root,new T.Mesh(new T.CircleGeometry(3.42,72)))
  water.rotation.x=-PI/2;water.position.set(7,.195,-4)
  moon=grp(root);part(moon,0xfff1bc,0,0,0,1.28,1.28,.36);for(let k of [-1,1])faces.push(part(moon,0x463450,k*.38,.076,.344,.104,.188,.07))
  for(let i=0;i<7;i++){let m=grp(root);m.position.set(-3+i*1.12,.32,3.38-.23*i);part(m,0xff9f87,0,0,0,.151,.159,.144);for(let k of [-1,1])part(m,0x452237,.048*k,.02,.14,.019);for(let k=0;k<6;k++)part(m,0xffebaa,.14*sin(k*PI/3),.14*cos(k*PI/3),-.04,.103);reflections.push(m)}
@@ -450,7 +450,7 @@ function world(t,dt){
  sceneClock.value=t;let d=D(),night=hour()>=19||hour()<5
  root.visible=!Wild.inside()&&!S.r2.belly
  if(S.r2.belly)bellyArt()
- if(!root.visible)return;breeze(t)
+ if(!root.visible){Atelier.frame(t,dt,0,0,null);return}breeze(t)
  let rain=S.weather==='rain',p=follow()
  for(let m of footprints)m.material.opacity=clamp(1-(t-m.at)/4,0,1)*(rain?.92:.51)
  for(let [i,f] of fish.entries()){
@@ -463,7 +463,7 @@ function world(t,dt){
  moon.quaternion.copy(cam.quaternion);for(let o of faces)o.scale.y=sin(t*1.47)>.979?.02:.188
  mirror.actor.rotation.y+=sin(me.dir-mirror.actor.rotation.y)*min(1,dt*2.3);mirror.actor.head.rotation.z=.129*sin(t*2)
  bloomLight.intensity=night?3+.4*sin(t*4):0
- sun.intensity*=.93+.12*sin(t*.29);sky.intensity*=.94;rim.intensity*=1.25
+ Atelier.frame(t,dt,clamp((Math.abs(12-hour())-5)/2,0,1),Math.max(0,1-Math.abs(Math.abs(12-hour())-5.5)/1.5),water);sun.intensity*=.93+.12*sin(t*.29);sky.intensity*=.94;rim.intensity*=1.25
  if(night){fog.color.lerp(new T.Color(0x334576),.45);rim.color.set(0x9ebaff)}else rim.color.set(0xffdda4)
  let br=S.r2.birth
  if(br&&S.time-br.start>3.78&&!br.reacted){br.reacted=true;let a=by(br.id);if(a){let b=near(a,out().filter(q=>q!==a))||me;say(b,a.job==='포식'?'방금 종이도 같이 먹었어?':'어, 네 발이 아직 연필이야.');say(a,'여기가… 바깥이야?');b.scared=1;b.dir=Math.atan2(a.x-b.x,a.z-b.z)}}

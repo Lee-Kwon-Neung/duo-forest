@@ -162,7 +162,7 @@ const Canopy=(()=>{
  for(let i=0;i<attr.count;i++){let x=attr.getX(i),z=attr.getZ(i),y=height(x,z);attr.setY(i,y-.019)
  let c=new T.Color(dist({x,z},orchard)<9?0xb47774:dist({x,z},lake)<9?0x66969a:y>1.64?0xb3b65b:0x96bb66);c.multiplyScalar(.87+.17*Math.sin(x*14+z*7));cols.push(c.r,c.g,c.b)}
  g.setAttribute('color',new T.Float32BufferAttribute(cols,3));g.computeVertexNormals()
- hill=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true}));hill.receiveShadow=true;outside.add(hill)
+ hill=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true}));Atelier.ground(hill.material);hill.receiveShadow=true;outside.add(hill)
  for(let i=0;i<155;i++){
  let t=i*2.4,x=Math.sin(t)*(51+Math.abs(Math.sin(i))*4),z=Math.cos(t)*(51+Math.abs(Math.cos(i))*4)
  if(Math.max(Math.abs(x),Math.abs(z))<48)continue
@@ -324,17 +324,6 @@ const Canopy=(()=>{
  arrow.visible=!!d.way
  if(d.way){let u=Math.atan2(d.way.x-me.x,d.way.z-me.z);arrow.position.set(me.x+1.22*Math.sin(u),h(me)+.31+.09*Math.sin(t*4),me.z+1.22*Math.cos(u));arrow.rotation.set(PI/2,u,0,'YXZ')}
  }
- const shells=new Map()
- function fur(b,a){
- let head=b.head,mesh=head?.children.find(m=>m.isMesh&&m.geometry.attributes.color)
- if(!mesh||!['lion','cat','bun','dog','pig'].includes(a.kind))return
- let count=mobile?2:4
- for(let i=1;i<=count;i++){
- let key=i+'-'+count
- if(!shells.has(key))shells.set(key,new T.ShaderMaterial({vertexColors:true,transparent:true,depthWrite:false,uniforms:{time:clock,layer:{value:i/count}},vertexShader:'varying vec3 hue;varying vec3 pos;uniform float time;uniform float layer;void main(){pos=position;hue=color;vec3 p=position+normal*.041*layer;p.x+=.011*sin(time*3.+position.y*4.)*layer;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}',fragmentShader:'varying vec3 hue;varying vec3 pos;uniform float layer;void main(){vec3 cell=floor(pos*127.);float f=fract(sin(dot(cell,vec3(13.9,47.2,21.3)))*4198.17);if(f<.7+.23*layer||hue.r<.12)discard;gl_FragColor=vec4(sqrt(hue)*(.82+layer*.17),.23);}' }))
- let q=new T.Mesh(mesh.geometry,shells.get(key));q.position.copy(mesh.position);q.scale.copy(mesh.scale);q.rotation.copy(mesh.rotation);head.add(q);(b.fuzz??=[]).push(q)
- }
- }
  function pose(o,a,t,dt){
  if(!o.visible||Wild.inside()||S.r2.belly)return
  let d=data(),b=o.body
@@ -347,8 +336,6 @@ const Canopy=(()=>{
  }return
  }
  let close=dist(a,follow())<(mobile?5.8:9)
- if(close&&!o.coat){o.coat=true;fur(b,a)}
- if(b.fuzz)for(let m of b.fuzz)m.visible=close&&S.weather!=='rain'&&hour()>6&&hour()<19
  if(!close){if(o.bits){o.bits.visible=false;o.bits.eye.visible=false}return}
  let tag=tagMap.get(a);if(d.lost>now()&&tag&&!a.speech)tag.textContent='…'
  let u=t*3+a.id

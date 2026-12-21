@@ -27,12 +27,12 @@ for(let [type,groups] of Object.entries(KIT[0])){
 }
 const sun=new T.DirectionalLight(0xffedc3,2.15),sky=new T.HemisphereLight(0xfff9ee,0xb9ab91,2),rim=new T.DirectionalLight(0xffdea9,1.2)
 scene.add(sky,sun,rim,sun.target);rim.position.set(3,4,-6)
-renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;sun.castShadow=true;sun.shadow.mapSize.set(mobile?512:2048,mobile?512:2048);Object.assign(sun.shadow.camera,{left:-15,right:15,top:15,bottom:-15,near:1,far:65});sun.shadow.normalBias=.035;sun.shadow.bias=-.0003
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;sun.castShadow=true;sun.shadow.mapSize.set(mobile?512:2048,mobile?512:2048);Object.assign(sun.shadow.camera,{left:-15,right:15,top:15,bottom:-15,near:1,far:65});sun.shadow.normalBias=.021;sun.shadow.bias=-.0003
 const names=['lion','bun','pig','cat','crab','fruit','dog','moth','hare','ghost']
-function rig(type){
+function rig(type,finish=mat){
  let o=new T.Group()
  for(let [n,g] of Object.entries(lib[type])){
-  let m=new T.Mesh(g,mat);m.castShadow=m.receiveShadow=true
+  let m=new T.Mesh(g,finish);m.castShadow=m.receiveShadow=true
   let arm=PIVOTS[type]?new T.Bone():new T.Group(),pivot=({ears:1.61,head:1,left:.47,right:.47,leaves:1.5})[n]||0
   arm.name=n;let coords=PIVOTS[type]?.[n]||[0,pivot,0];arm.position.fromArray(coords);m.position.copy(arm.position).multiplyScalar(-1);arm.add(m);o.add(arm);o[n]=arm
  }
@@ -67,7 +67,7 @@ const ground=texture(mobile?1024:2048,(p,N)=>{
   p.fillStyle=pick(['#ffffbe58','#657d4538','#504f2221','#fff5a542']);p.beginPath();p.ellipse(rnd()*64-32,rnd()*64-32,rnd()*.111+.023,.044,rnd()*PI,0,TAU);p.fill()
  }
 })
-ground.anisotropy=4;plane(64,64,new T.MeshLambertMaterial({map:ground}),0,0,0).receiveShadow=true
+ground.anisotropy=4;const gardenFloor=plane(64,64,new T.MeshLambertMaterial({map:ground}),0,0,0);gardenFloor.receiveShadow=true
 const shadeMap=texture(128,p=>{let r=p.createRadialGradient(64,64,5,64,64,64);r.addColorStop(0,'#37232dbb');r.addColorStop(.55,'#40262755');r.addColorStop(1,'#3e333000');p.fillStyle=r;p.fillRect(0,0,128,128)})
 const shade=new T.MeshBasicMaterial({map:shadeMap,depthWrite:false,transparent:true})
 function shadow(o,w){plane(w,w*.83,shade,0,.027,0,o)}
@@ -106,7 +106,7 @@ function remove(o){if(!objects.has(o))return;scene.remove(objects.get(o));object
 function sprite(a){
  let o=objects.get(a);if(o)return o
  let type=a.kind
- o=new T.Group();let body=lib[type]?rig(type):Models.make(a);o.body=body;o.add(body)
+ o=new T.Group();let body=lib[type]?rig(type,Atelier.material(type)):Models.make(a);o.body=body;o.add(body)
  if(a.id!=null){
   if(a.kind==='lion'){o.tail=blob(body,0xe68c23,0,.46,-.52,.056,.052,.355);blob(o.tail,0xa54824,0,0,-.91,2.24,2.4,.37)}
   let e=document.createElement('span');$('tags').append(e);tagMap.set(a,e);shadow(o,1.93)

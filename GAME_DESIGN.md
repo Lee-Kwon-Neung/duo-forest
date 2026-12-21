@@ -27,3 +27,7 @@ webapp/forest/diorama/ 아래의 클래식 스크립트는 forest/index.html에�
 | tech.js | 기존 기술 묶음. 원본 빌드 환경 확인 없이 직접 수정하지 않는다 |
 
 홈페이지에는 다른 미니게임과 부부 기록 기능도 있다. 괴물의 숲 변경은 forest/ 안에 제한하고, 홈페이지 연결을 바꿀 경우 webapp/index.html과 연결 스크립트를 함께 검증한다.
+
+## 입체 디오라마 표현
+
+- Blender 원본은 art/sculpt.py에서 Fable.blend와 sculpt.js로 함께 생성한다. Three.js의 atelier.js가 캐릭터 재질, 햇빛, 반딧불이, 가까운 집의 조명을 담당한다. 중앙 연못은 캐릭터만 별도로 반사한다. 반사 텍스처는 모바일 256, PC 512 픽셀 정사각형이다. 실내와 뱃속에서는 야외 효과를 중단한다. 진행 시간과 저장 구조는 동일하다.

@@ -189,7 +189,9 @@ function ai(a,dt){if(Flow.npc(a,dt)||Fable.ai(a,dt))return;if(Canopy.specialAI(a
   a.until=S.time+rand(4,9);a.wait=rand(.25,1.15)
  }else go(a.dest,wild?1.8:1.16)
 }
-function tick(dt){if(R2.freeze(dt)||Canopy.stopTime())return;
+// Saved timestamps stay in simulation seconds. Direct controls use the original frame step.
+const worldRate=150/240
+function tick(dt,inputDt=dt){if(R2.freeze(dt)||Canopy.stopTime())return;
  if(!S.town)initTown(false)
  let today=date();S.time+=dt;if(S.time>S.next)event();townStep(dt);Wild.step(dt);R2.step(dt);if(R2.paused())return;Grove.tickWorld();Canopy.tick(dt);Flow.audit();Paper.tick(dt);Fable.tick(dt);if(S.dead)return
  if(today!==date()){S.weather='sun';log(date()+'일째 아침. 수첩에 새 잉크 냄새가 난다.');if(S.queue.length){let q=S.queue.shift();spawn(q.i,q)}}
@@ -206,14 +208,14 @@ function tick(dt){if(R2.freeze(dt)||Canopy.stopTime())return;
   if(a.inside>0){a.inside=max(0,a.inside-dt);if(!a.inside&&home(a))home(a).open=1}
   a.food=max(0,a.food-dt*(a===me?.41:a.job==='포식'?.61:.43))
   if(a===me){
-   if(Wild.control(dt)||R2.rollStep(dt))continue
+   if(Wild.control(inputDt)||R2.rollStep(dt))continue
    if(a.food===0&&!watch)damage(a,1,null)
    if(S.dead)return
    if(a.hunting&&(!by(a.hunting)||!alive(by(a.hunting))))a.hunting=null
    if(watch){if(a.food<30&&a.bag){a.food+=30;a.bag--}if(a.wait<=0){if(!a.dest||dist(a,a.dest)<.55||a.until<S.time){a.dest={x:rand(-15,15),z:rand(-15,15)};a.until=S.time+7;a.wait=1}else move(a,a.dest.x-a.x,a.dest.z-a.z,1.55,dt)}continue}
    if(Flow.progress(dt))continue;let x=stickX+keys.has('KeyD')-keys.has('KeyA'),z=stickY+keys.has('KeyS')-keys.has('KeyW')
-   if(Math.hypot(x,z)>.1){auto=null;move(a,x*Math.cos(yaw)+z*Math.sin(yaw),z*Math.cos(yaw)-x*Math.sin(yaw),Wild.speed(keys.has("ShiftLeft")||dashEnd>S.time),dt)}
-   else if(auto){if(dist(a,auto)<.26||S.time>auto.until)auto=null;else ForestTech.seek(a,auto,4.3,dt)}
+   if(Math.hypot(x,z)>.1){auto=null;move(a,x*Math.cos(yaw)+z*Math.sin(yaw),z*Math.cos(yaw)-x*Math.sin(yaw),Wild.speed(keys.has("ShiftLeft")||dashEnd>S.time),inputDt)}
+   else if(auto){if(dist(a,auto)<.26||S.time>auto.until)auto=null;else ForestTech.seek(a,auto,4.3,inputDt)}
   }else if(!(a.jail40>S.time||a.bind40>S.time))ai(a,dt);else if(a.bind40>S.time)move(a,Math.sin(S.time),Math.cos(S.time),.75,dt)
  }
 }
@@ -394,7 +396,7 @@ let last=performance.now(),since=0
 function frameStep(now){if(Fable.dream()){let dt=clamp((now-last)/1000,0,.12);last=now;Fable.dreamFrame(dt);return}if(Paper.showing()){last=now;Paper.replay();return}
  let dt=min(.16,(now-last)/1000);last=now;if(skipJob&&advanceRest(dt))return;if(Wild.privateMode()&&!panel.open){hud();draw(dt)}
  if(panel.open)R2.preview(dt);if(!panel.open&&!document.hidden&&!Wild.privateMode()){
-  for(let r=dt*R2.rate()*(keys.size||auto||stickX||stickY||track===7?1:speed);r>0&&!panel.open;r-=.04)tick(min(.04,r))
+  for(let r=dt*R2.rate()*(keys.size||auto||stickX||stickY||track===7?1:speed);r>0&&!panel.open;r-=.04){const step=min(.04,r);tick(step*worldRate,step)}
   since+=dt;if(since>.14){hud();since=0}
   flash=max(0,flash-dt);el.style.filter=flash>0?'sepia(.55) saturate(1.8)':''
   draw(dt)

@@ -2,6 +2,12 @@
 
 Codex와 Muse가 **같은 프로젝트를 차례로** 사용한다. main 한 개를 사용하고 GitHub 전송과 수신은 소유자가 직접 실행한다. 처음에는 AGENTS.md와 DEV_STATUS.md를 읽는다.
 
+## 최근 패치 · 2026-12-21
+
+괴물의 숲에서 기본 속도로 하루를 보내는 시간이 2분 30초에서 **4분**으로 늘어났다. 주민 행동, 사건, 배고픔은 기존의 0.625배 속도로 진행된다. 사자를 직접 움직이는 속도와 기존 저장 데이터 형식은 그대로다.
+
+[변경 이력](CHANGELOG.md) · [검증 결과와 다음 작업](DEV_STATUS.md) · [게임 규칙](GAME_DESIGN.md)
+
 ## 일상 작업
 
 1. 작업 시작 또는 AI 전환 직전에 check.bat로 미반영 변경을 확인한다. 변경이 없으면 pull.bat를 실행한다. 같은 PC에서 프로젝트를 그대로 이어갈 때도 최신 상태를 확인할 수 있다.
@@ -13,7 +19,7 @@ Codex와 Muse가 **같은 프로젝트를 차례로** 사용한다. main 한 개
 | --- | --- |
 | check.bat | 로컬 변경과 제외 범위 확인. 네트워크 작업 없음 |
 | apply.bat | 공유 소스와 Tomcat 중 한쪽에서만 바뀐 파일을 다른 쪽에 복사. 커밋과 푸시 없음 |
-| push.bat | 비공개 여부, 원격 이력과 공유 대상 검사 후 로컬 커밋 및 전송 |
+| push.bat | 공개 범위, 원격 이력과 공유 대상 검사 후 로컬 커밋 및 전송 |
 | pull.bat | 미반영 변경이 없고 최신 main으로 바로 이동할 수 있을 때만 다운로드 및 로컬 반영 |
 | rollback.bat | 직전 커밋의 파일 내용으로 새 로컬 복구 커밋 생성. 필요할 때 소유자가 push.bat 실행 |
 | setup.bat | 최초 계정 인증 및 비공개 저장소 연결 재개 전용. 평소에는 사용하지 않는다 |
@@ -49,6 +55,6 @@ node tests/full.cjs
 
 ## Muse 클라우드에서 이어가기
 
-- Windows 로그인과 배치는 별도 컴퓨터에 전달되지 않는다. Muse 브라우저에서 직접 GitHub에 로그인해 비공개 main의 Code → Download ZIP을 사용하거나 Windows에서 받은 소스 ZIP만 전달한다. GitHub 암호, 토큰, 도구 폴더, 실제 서버 폴더는 전달하지 않는다.
+- Windows 로그인과 배치는 별도 컴퓨터에 전달되지 않는다. 공개 저장소 https://github.com/Lee-Kwon-Neung/duo-forest 에서 로그인 없이 main의 Code → Download ZIP을 사용하거나 Windows에서 받은 소스 ZIP만 전달한다. GitHub 암호, 토큰, 도구 폴더, 실제 서버 폴더는 전달하지 않는다.
 - Muse에는 AGENTS.md와 DEV_STATUS.md를 먼저 읽고 수정한 파일만 원래 경로대로 돌려달라고 요청한다. 기준 커밋을 기록한다. 원격 변경이나 자동 업로드는 금지한다.
 - Windows에서 기준 커밋과 git rev-parse HEAD가 같고 check.bat가 깨끗할 때만 변경 파일을 별도 폴더에서 비교한 뒤 Duo에 반영한다. 삭제 및 실행 파일은 개별 검토한다. 이후 check.bat → apply.bat → 로컬 테스트 → push.bat 순서로 진행한다.

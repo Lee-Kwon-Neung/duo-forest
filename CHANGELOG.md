@@ -16,3 +16,5 @@
 - forest/diorama/paper40.js와 장면별 음악 12곡을 추가했다. 이야기 선택, 증언, 그림 개입과 하루 극장이 핵심이다.
 - 위 이력은 기존 개발 기록을 요약한 내용이다. Git 기준 이력은 5.0 공유본부터 시작한다.
 - 최초 연동 검증 후 tools/sync.cjs, setup.bat에 Windows 사용자별 인증 파일 보호와 재사용을 적용했다. README.md와 AGENTS.md에 Muse 클라우드 인수인계 방법을 추가했다.
+- 2026-12-21 저장소 공개로 인한 동기화 차단을 해결하기 위해 tools/sync.cjs에서 Lee-Kwon-Neung/duo-forest만 공개 예외로 허용하고 전송 전 경고를 추가했다. README.md에 공개 접근 방법을 반영했다.
+- 2026-12-21 빠른 진행을 완화하기 위해 webapp/forest/diorama/play.js에서 세계 시간과 조작 시간을 분리했다. forest/index.html의 스크립트 캐시 버전도 변경했다.

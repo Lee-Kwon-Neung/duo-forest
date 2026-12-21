@@ -148,15 +148,16 @@ function deploy(plan,finish){
  }
 }
 
-let authHeader
+let authHeader,publicRepo=false
 function remote(){
  const url=git('remote','get-url','origin')
  if(!/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\.git$/.test(url)||git('remote','get-url','--push','--all','origin')!==url)fail('GitHub 원격 주소 확인 필요')
  let name=url.slice(19,-4)
  const info=JSON.parse(gh('api','repos/'+name))
- if(!info.private||info.full_name.toLowerCase()!==name.toLowerCase())fail('비공개 저장소만 사용할 수 있습니다.')
+ publicRepo=info.visibility==='public' && info.private===false && name.toLowerCase()==='lee-kwon-neung/duo-forest'
+ if((!info.private&&!publicRepo)||info.full_name.toLowerCase()!==name.toLowerCase())fail('허용된 저장소가 아닙니다.')
   authHeader='Authorization: Basic '+Buffer.from('x-access-token:'+gh('auth','token','--hostname','github.com')).toString('base64')
- log('Private · '+info.full_name)
+ log((publicRepo?'Public · 누구나 볼 수 있습니다 · ':'Private · ')+info.full_name)
 }
 function fetchTip(){
  remote()
@@ -183,8 +184,8 @@ function upload(head,tip){
  let range=tip?tip+'..'+head:head
  audit(range);log(git('log','--oneline',range))
  if(tip)log(git('diff','--stat',tip,head))
- confirm('위 커밋을 비공개 저장소에 업로드할까요?')
- remote();git('push','--porcelain','origin',head+':refs/heads/main')
+ const wasPublic=publicRepo;confirm(publicRepo?'위 커밋과 파일이 인터넷에 공개됩니다. 업로드할까요?':'위 커밋을 비공개 저장소에 업로드할까요?')
+ remote();if(publicRepo!==wasPublic)fail('공개 설정이 바뀌었습니다. 다시 확인하세요.');git('push','--porcelain','origin',head+':refs/heads/main')
  if(git('ls-remote','origin','refs/heads/main').split(/\s/)[0]!==head)fail('원격 결과 재확인 필요')
  git('branch','--set-upstream-to=origin/main','main')
  log('업로드 검증 완료 '+head.slice(0,10))

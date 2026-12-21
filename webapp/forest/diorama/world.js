@@ -2,10 +2,10 @@
 const T=THREE,$=id=>document.getElementById(id),el=$('view'),mobile=matchMedia('(pointer:coarse)').matches||innerWidth<760
 const scene=new T.Scene(),cam=new T.PerspectiveCamera(36,1,.15,90),V=T.Vector3,PI=Math.PI,TAU=PI*2
 let renderer
-try{renderer=new T.WebGLRenderer({canvas:el,antialias:true,alpha:true})}catch(e){$('hint').textContent='이 기기의 브라우저에서 WebGL을 켜 줘.';throw e}
+try{renderer=new T.WebGLRenderer({canvas:el,antialias:!mobile,alpha:true})}catch(e){$('hint').textContent='이 기기의 브라우저에서 WebGL을 켜 줘.';throw e}
 const min=Math.min,max=Math.max,clamp=(x,a,b)=>max(a,min(b,x)),rand=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)],dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z)
 let seed=19238;function rnd(){return (seed=seed*16807%2147483647)/2147483647}
-function resize(){cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();renderer.setPixelRatio(min(devicePixelRatio,mobile?1.45:1.75));renderer.setSize(innerWidth,innerHeight,false)}
+function resize(){cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();renderer.setPixelRatio(min(devicePixelRatio,mobile?1.25:1.75));renderer.setSize(innerWidth,innerHeight,false)}
 resize();addEventListener('resize',resize)
 const mat=new T.MeshStandardMaterial({vertexColors:true,roughness:.89}),lib={}
 for(let [type,groups] of Object.entries(KIT[0])){
@@ -27,7 +27,7 @@ for(let [type,groups] of Object.entries(KIT[0])){
 }
 const sun=new T.DirectionalLight(0xffedc3,2.15),sky=new T.HemisphereLight(0xfff9ee,0xb9ab91,2),rim=new T.DirectionalLight(0xffdea9,1.2)
 scene.add(sky,sun,rim,sun.target);rim.position.set(3,4,-6)
-renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;sun.castShadow=true;sun.shadow.mapSize.set(mobile?1024:2048,mobile?1024:2048);Object.assign(sun.shadow.camera,{left:-15,right:15,top:15,bottom:-15,near:1,far:65});sun.shadow.normalBias=.035;sun.shadow.bias=-.0003
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;sun.castShadow=true;sun.shadow.mapSize.set(mobile?512:2048,mobile?512:2048);Object.assign(sun.shadow.camera,{left:-15,right:15,top:15,bottom:-15,near:1,far:65});sun.shadow.normalBias=.035;sun.shadow.bias=-.0003
 const names=['lion','bun','pig','cat','crab','fruit','dog','moth','hare','ghost']
 function rig(type){
  let o=new T.Group()
@@ -53,7 +53,7 @@ function photos(){
 photos()
 const fog=new T.FogExp2(0xffebc2,.029);scene.fog=fog;scene.background=fog.color
 function plane(w,h,m,x,y,z,parent=scene){let o=new T.Mesh(new T.PlaneGeometry(w,h),m);o.rotation.x=-PI/2;o.position.set(x,y,z);parent.add(o);return o}
-const ground=texture(2048,(p,N)=>{
+const ground=texture(mobile?1024:2048,(p,N)=>{
  p.fillStyle='#75ae64';p.fillRect(0,0,N,N);p.translate(N/2,N/2);p.scale(32,32)
  for(let i=0;i<800;i++){p.fillStyle=rnd()<.5?'#42794413':'#ddf05e22';p.beginPath();p.arc(rnd()*64-32,rnd()*64-32,rnd()*2.6,0,TAU);p.fill()}
  p.lineCap='round'
@@ -98,7 +98,7 @@ for(let n of ['blossom','tuft']){
  batch(n,list)
 }
 const motes=new T.BufferGeometry(),dots=[]
-for(let i=0;i<530;i++)dots.push(rnd()*48-24,rnd()*4,rnd()*48-24)
+for(let i=0;i<(mobile?240:530);i++)dots.push(rnd()*48-24,rnd()*4,rnd()*48-24)
 motes.setAttribute('position',new T.Float32BufferAttribute(dots,3))
 const sparks=new T.Points(motes,new T.PointsMaterial({color:0xfff49e,size:.066,transparent:true,opacity:.84}));scene.add(sparks)
 const objects=new Map(),tagMap=new Map()
@@ -167,14 +167,14 @@ function draw(dt){
    if(b.ears)b.ears.rotation.x=Math.sin(f)*.151+run*.31
    let tag=tagMap.get(a),v=new V(a.x,2.25*s+.21+Canopy.h(a),a.z).project(cam)
    let tx=(v.x+1)*innerWidth*.5,ty=(1-v.y)*innerHeight*.5,chat=a.speech>0
-   tag.hidden=!o.visible||d>10||Math.abs(v.x)>1||ty<25||ty>innerHeight-24||(!chat&&(a===p||a.id>=100000||used.some(q=>Math.abs(tx-q.x)<75&&Math.abs(ty-q.y)<36)))
+   tag.hidden=!o.visible||d>18||Math.abs(v.x)>1.05||ty<25||ty>innerHeight-24||(!chat&&a.id>=100000)
    if(chat&&S.r2?.chat?.who===a.id)tag.hidden=true;if(!tag.hidden&&!Wild.inside()){
     if(chat){
      tx=clamp(tx,min(120,innerWidth*.29),innerWidth-min(120,innerWidth*.29));ty=max(ty,innerHeight>510?243:148)
-     let slot=[0,-68,68,-136,136,-204,204].map(n=>ty+n).find(y=>y>=(innerHeight>510?229:102)&&y<innerHeight-155&&!used.some(q=>q.chat&&Math.abs(tx-q.x)<235&&Math.abs(y-q.y)<66))
-     ty=slot??clamp(ty,157,innerHeight-168)
+     let slot=[0,-68,68,-136,136,-204,204].map(n=>ty+n).find(y=>y>=(innerHeight>510?229:102)&&y<innerHeight-225&&!used.some(q=>q.chat&&Math.abs(tx-q.x)<235&&Math.abs(y-q.y)<66))
+     ty=slot??clamp(ty,157,innerHeight-225)
     }
-    tag.style.left=tx+'px';tag.style.top=ty+'px';tag.className=chat?'say':'';tag.dataset.voice=a.loud>S.time?'loud':a.hush>S.time?'hush':'';tag.textContent=chat?a.line:(a.work||a.name)+(a.mad>0?' !':'');used.push({x:tx,y:ty,chat})
+    tag.style.left=tx+'px';tag.style.top=ty+'px';tag.className=chat?'say':'';tag.dataset.voice=a.loud>S.time?'loud':a.hush>S.time?'hush':'';tag.textContent=chat?a.line:a.name+(a.work?' · '+a.work:'')+(a.mad>0?' !':'');used.push({x:tx,y:ty,chat})
    }
   }else{
    if(!o.visible)continue

@@ -302,7 +302,15 @@ const Grove=(()=>{
  if(!Wild.inside()&&!watch&&!R2.paused()){
  if($('action').textContent==='가방')$('action').textContent='행동'
  if(s&&$('action').textContent===s[0])$('hint').textContent=s[0]+' · 길게 누르면 다른 행동'
- if(Canopy.stopTime())$('hint').textContent='시간 정지 · 걸으면 다시 흐른다';else if(now()<8&&!s&&!S.wildlife.fake&&!S.wildlife.tree)$('hint').textContent='주민 터치 · 대화　길게 · 행동 선택'
+ let goal=date()===1?(data().firstGoal??={bag:me.bag||0,picked:0}):null
+ if(goal&&goal.picked<3){
+ if(me.bag>goal.bag)goal.picked=min(3,goal.picked+me.bag-goal.bag)
+ goal.bag=me.bag||0
+ if(goal.picked>=3)hint('첫 목표 달성 · 사과 3개를 땄다')
+ }
+ if(Canopy.stopTime())$('hint').textContent='시간 정지 · 걸으면 다시 흐른다'
+ else if(goal&&goal.picked<3&&!s&&!S.wildlife.fake&&!S.wildlife.tree&&me.food>=20)$('hint').textContent='첫 목표 · 사과 3개 따기 ('+goal.picked+'/3)'
+ else if(now()<8&&!s&&!S.wildlife.fake&&!S.wildlife.tree)$('hint').textContent='주민 터치 · 대화　길게 · 행동 선택'
  }
  document.body.classList.toggle('dangerNow',R2.danger()&&!Wild.inside()&&!watch)
  }

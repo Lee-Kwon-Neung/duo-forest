@@ -387,7 +387,7 @@ function hud(){
  $('roar').textContent=roarCD>0?Math.ceil(roarCD)+'초':'포효'
  $('roar').hidden=$('hit').hidden=watch
  $('clock').textContent=date()+'일 · '+String(Math.floor(h)).padStart(2,'0')+'시 '+(S.weather==='rain'?'비':S.weather==='fog'?'안개':h>18||h<6?'달밤':'맑음')
- $('stats').innerHTML='♥ <span class="bar"><i style="width:'+clamp(a.hp,0,100)+'%"></i></span> 배 <span class="bar"><i style="background:#ffc553;width:'+a.food+'%"></i></span>'
+ let statsHtml='♥ 체력 <span class="bar" title="체력"><i style="width:'+clamp(a.hp,0,100)+'%"></i></span> 🍎 포만감 <span class="bar" title="포만감"><i style="background:#ffc553;width:'+a.food+'%"></i></span>';if($('stats').dataset.html!==statsHtml){$('stats').innerHTML=statsHtml;$('stats').dataset.html=statsHtml}
  $('stock').textContent=watch?a.name+' 관찰 중':'사과 '+me.bag+'　나무 '+S.wood+'　물고기 '+S.fish
  $('hint').textContent=watch?'메뉴에서 돌아가기':me.food<20?'배가 고파. 가방을 열어 보자.':q?(q.name||({oak:q.eye?'눈을 깜빡이는 사과나무':'사과나무',pine:'전나무',cap:'수상한 버섯',cottage:(by(q.owner)?.name||'누군가')+'의 집',plot:'작은 밭',fire:'모닥불',cache:'사과 창고',lake:'달빛 연못'})[q.kind]||'')+'　·　'+label:''
  score();townHud();Wild.status();R2.status();Fable.status();Grove.status();document.body.classList.toggle('prompt35',!!(watch||S.wildlife.tree||S.wildlife.fake||Grove.special()||['단서','탐험','구출','구하기','훔치기'].includes($('action').textContent)))

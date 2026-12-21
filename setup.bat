@@ -8,6 +8,7 @@ if not exist ".git\config" goto :missing
 if not exist "%KIT%\git\cmd\git.exe" goto :missing
 if not exist "%KIT%\bin\gh.exe" goto :missing
 where node.exe >nul 2>&1 || goto :missing
+set "GH_CONFIG_DIR=%KIT%\profile"
 gh auth status --hostname github.com >nul 2>&1
 if errorlevel 1 gh auth login --hostname github.com --git-protocol https --web --skip-ssh-key
 if errorlevel 1 goto :error

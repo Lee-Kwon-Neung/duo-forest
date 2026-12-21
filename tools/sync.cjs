@@ -5,6 +5,7 @@ const {spawnSync}=require('node:child_process')
 const root=path.resolve(__dirname,'..'), meta=path.join(root,'.git'), live='C:/Program Files/Apache Software Foundation/Tomcat 10.1/webapps/duo'
 const kit=path.join(os.homedir(),'Documents/Codex/DuoStudio/GitHub')
 const action=process.argv[2],gitExe=path.join(kit,'git/cmd/git.exe'),ghExe=path.join(kit,'bin/gh.exe')
+process.env.GH_CONFIG_DIR=path.join(kit,'profile')
 process.chdir(root)
 const log=console.log,fail=m=>{throw Error(m)}
 function run(bin,args,optional=false,input=null){
@@ -168,7 +169,7 @@ function audit(range){
  let ids=new Set()
  for(let rev of git('rev-list',range).split('\n').filter(Boolean)){
  const files=tree(rev)
- for(let [n,id] of files)if(!ids.has(id)&&!/\.(wav|mp3|webp|blend|png)$/i.test(n)){blob(n,id);ids.add(id)}
+ for(let [n,id] of files)if(!ids.has(id)&&!/\.(wav|mp3|webp|blend|png)$/i.test(n)){if(oid(read(root,n))!==id)blob(n,id);ids.add(id)}
  }
  for(let row of git('rev-list','--objects',range,'--no-object-names').split('\n').filter(Boolean))ids.add(row)
  if(ids.size){

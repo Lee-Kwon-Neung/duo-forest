@@ -3,16 +3,11 @@ const key='duo.forest.remaster2',labels=['사자','토끼','피기','곧은털',
 const hour=()=> (8+S.time*24/day)%24,date=()=>Math.floor(S.time/day)+1
 function actor(id,x,z,i=id){return {id,x,z,kind:names[i],name:labels[i],job:jobs[i],hp:i===0?100:65,food:68,bag:i===0?4:2,trust:i===1?32:0,mem:[],size:id>=50?.57:i===0?1:.89,dir:0,move:0,wait:0,mad:0,speech:0,hurt:0,swing:0,cd:0}}
 function fresh(){
- let land=[{kind:'cottage',x:-4.7,z:-4.2,owner:1},{kind:'fire',x:2.9,z:2},{kind:'plot',x:-6.9,z:-1.6,owner:1,ready:0},{kind:'cache',x:-2.2,z:-3,owner:1,count:3},{kind:'oak',x:1.82,z:-4.63,eye:true,size:1.17},{kind:'oak',x:-4.25,z:1.25,eye:true},{kind:'cap',x:-2,z:1.87},{kind:'cap',x:3.15,z:-1.33}]
- let folk=[actor(0,0,1),actor(1,-1.75,-.34),actor(2,2.34,-1.78),actor(3,9,1),actor(4,-12,7),actor(5,8,-13),actor(6,-8,-9),actor(100000,5,3,8),actor(100001,-5,5,8)]
- for(let i=0;i<360;i++){
-  let x=rand(-26,26),z=rand(-26,26),p={x,z},edge=max(Math.abs(x),Math.abs(z))>20
-  if(!edge&&(Math.hypot(x,z)<7||dist(p,pond)<5||Math.abs(z+x*.19-1)<1.53||Math.abs(x)<1.46))continue
-  if(land.some(a=>dist(a,p)<(edge?2:3.18))||folk.some(a=>dist(a,p)<2))continue
-  let kind=edge?pick(['pine','oak']):pick(['oak','pine','cap','oak'])
-  land.push({kind,x,z,eye:Math.random()<.32,size:rand(.8,1.32)})
- }
- return {time:0,land,folk,wood:3,fish:0,woodcut:0,next:33,events:[],weather:'sun',id:10,queue:[],stories:[],intro:false}
+ // 빈 숲에서 시작: 1일차에는 사자와 토끼, 사과나무 한 그루와 나무 몇 그루, 모닥불만 있다.
+ // 숲 성장과 주민 등장은 emptyforest.js가 날짜별로 진행한다.
+ let land=[{kind:'fire',x:2.9,z:2},{kind:'oak',x:1.82,z:-4.63,eye:true,size:1.17},{kind:'oak',x:-4.25,z:1.25,eye:true},{kind:'pine',x:5.4,z:3.6,size:1.05},{kind:'cap',x:-2,z:1.87}]
+ let folk=[actor(0,0,1),actor(1,-1.75,-.34)]
+ return {time:0,land,folk,wood:0,fish:0,woodcut:0,next:33,events:[],weather:'sun',id:10,queue:[],stories:[],intro:false,empty:{v:1,day:1,arrived:[1],grown:0}}
 }
 let S
 try{S=JSON.parse(localStorage.getItem(key)??localStorage.getItem("duo.forest.united1")??localStorage.getItem("duo.thicket.3d.1"))}catch{}
@@ -196,7 +191,7 @@ const worldRate=150/240
 function tick(dt,inputDt=dt){if(R2.freeze(dt)||Canopy.stopTime())return;
  if(!S.town)initTown(false)
  let today=date();S.time+=dt;if(S.time>S.next)event();townStep(dt);Wild.step(dt);R2.step(dt);if(R2.paused())return;Grove.tickWorld();Canopy.tick(dt);Flow.audit();Paper.tick(dt);Fable.tick(dt);if(S.dead)return
- if(today!==date()){S.weather='sun';log(date()+'일째 아침. 수첩에 새 잉크 냄새가 난다.');if(S.queue.length){let q=S.queue.shift();spawn(q.i,q)}}
+ if(today!==date()){S.weather='sun';log(date()+'일째 아침. 수첩에 새 잉크 냄새가 난다.');if(typeof EmptyForest!=='undefined')EmptyForest.daybreak();if(S.queue.length){let q=S.queue.shift();spawn(q.i,q)}}
  for(let b of S.land){if(b.shake>0)b.shake-=dt;if(b.open>0)b.open-=dt}
  roarCD=max(0,roarCD-dt);notice-=dt;if(notice<=0)$('event').textContent=''
  for(let j=1;j<S.folk.length;j++){

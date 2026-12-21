@@ -668,6 +668,7 @@ function cases(){
 }
 function trigger(i){R2.event(i);
  let w=W(),a=by(1),p=by(2),f=by(4),r=pick(folk())||me,line='',h,b
+ if((i===2&&!p)||(i===7&&!f)||(i===10&&!by(6))||(i===11&&!by(3)))i=13
  let ev={i,start:now(),end:now()+22}
  w.incident=ev;ForestTech.pulse()
  function newcomer(k,n){let q=spawn(k,{name:n});q.x=me.x+1.8;q.z=me.z+1;prepare(q);return q}

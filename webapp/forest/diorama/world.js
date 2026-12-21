@@ -78,16 +78,18 @@ const orb=new T.SphereGeometry(1,12,9)
 function batch(type,list){
  const mesh=new T.InstancedMesh(lib[type].base,mat,list.length),o=new T.Object3D()
  list.forEach(([x,z,s],i)=>{o.position.set(x,0,z);o.scale.setScalar(s);o.rotation.y=rnd()*TAU;o.updateMatrix();mesh.setMatrixAt(i,o.matrix)})
- mesh.receiveShadow=true;scene.add(mesh)
+ mesh.receiveShadow=true;scene.add(mesh);mesh.userData.total=list.length;return mesh
 }
-const pond={x:7,z:-4},ripples=[]
-for(let [size,c,y] of [[3.79,0xf5d591,.02],[3.46,0x6fcdb4,.05],[3.2,0x46b4b5,.07],[2.7,0x29979e,.085]])blob(scene,c,7,y,-4,size,.026,size)
+const pond={x:7,z:-4},ripples=[],pondGroup=new T.Group()
+pondGroup.position.set(7,0,-4);scene.add(pondGroup)
+for(let [size,c,y] of [[3.79,0xf5d591,.02],[3.46,0x6fcdb4,.05],[3.2,0x46b4b5,.07],[2.7,0x29979e,.085]])blob(pondGroup,c,0,y,0,size,.026,size)
 for(let i=0;i<26;i++){
  let a=rnd()*TAU,r=3.56,s=.14+rnd()*.31
- blob(scene,i%3?0x92a696:0xffddab,7+Math.sin(a)*r,.097,-4+Math.cos(a)*r,s,s*.67,s*.82)
+ blob(pondGroup,i%3?0x92a696:0xffddab,Math.sin(a)*r,.097,Math.cos(a)*r,s,s*.67,s*.82)
 }
-for(let i=0;i<17;i++)ripples.push(blob(scene,0xd9fdf3,5+rnd()*4,.123,-6+rnd()*4,.27,.009,.042,true))
-for(let i=0;i<6;i++){let a=i*1.29,x=7+Math.sin(a)*2.65,z=-4+Math.cos(a)*2.65;blob(scene,0x89cb58,x,.125,z,.39,.038,.35);if(i%2)blob(scene,0xffafb0,x,.213,z,.173,.15,.149)}
+for(let i=0;i<17;i++)ripples.push(blob(pondGroup,0xd9fdf3,-2+rnd()*4,.123,-2+rnd()*4,.27,.009,.042,true))
+for(let i=0;i<6;i++){let a=i*1.29,x=Math.sin(a)*2.65,z=Math.cos(a)*2.65;blob(pondGroup,0x89cb58,x,.125,z,.39,.038,.35);if(i%2)blob(pondGroup,0xffafb0,x,.213,z,.173,.15,.149)}
+const floraMeshes={}
 for(let n of ['blossom','tuft']){
  let list=[]
  for(let i=0;i<135;i++){
@@ -95,7 +97,7 @@ for(let n of ['blossom','tuft']){
   if(dist({x,z},pond)<3.7||Math.abs(z+x*.2-1)<1.35||Math.abs(x)<1.26)continue
   for(let j=0;j<4;j++)list.push([x+rnd()*1.25,z+rnd()*1.25,.5+rnd()*.92])
  }
- batch(n,list)
+ floraMeshes[n]=batch(n,list)
 }
 const motes=new T.BufferGeometry(),dots=[]
 for(let i=0;i<(mobile?240:530);i++)dots.push(rnd()*48-24,rnd()*4,rnd()*48-24)

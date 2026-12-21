@@ -157,6 +157,8 @@ function make(a){
  if(k===19)add(g,0x5fb1c8,0,.045,0,.94,.086,.72)
  if(k===20)for(let r=-1;r<=1;r++)add(g,0x7f929d,r*.276,.29,0,.372,.327,.399)
  if(k===21){box(timber,0,.7,0,.11,.74,.1);box(honey,.41,1.256,0,.446,.272,.045)}
+ if(k===22){box(timber,0,.42,0,1.05,.13,.42);box(timber,0,.78,-.24,1.05,.34,.09);for(let r of [-1,1])box(dark,r*.82,.2,.12,.11,.4,.11)}
+ if(k===23){box(dark,0,.72,0,.09,1.44,.09);g.flare=add(g,0xffd98a,0,1.58,0,.24,.3,.24);box(timber,0,1.86,0,.42,.09,.42)}
  return g
 }
 function mask(body,art){
@@ -209,8 +211,9 @@ return {finish,make,mask,animate,weather,interior,recolor,roofs}
 })()
 
 let placing=null,dashEnd=0
-const places=['베리 덤불','작은 텃밭','비 가림막','감시탑','꽃밭','꿀벌집','진료소','저장고','나무 울타리','돌길','빗물통','공동 우물','돌다리','노천 시장','나룻배','별빛 횃불','마을 회관','공동 부엌','풍차','작은 연못','바위','깃발']
-const cost=[1,2,3,4,1,3,4,3,1,1,2,3,5,4,4,2,7,4,6,1,1,1]
+const places=['베리 덤불','작은 텃밭','비 가림막','감시탑','꽃밭','꿀벌집','진료소','저장고','나무 울타리','돌길','빗물통','공동 우물','돌다리','노천 시장','나룻배','별빛 횃불','마을 회관','공동 부엌','풍차','작은 연못','바위','깃발','벤치','등불']
+const cost=[1,2,3,4,1,3,4,3,1,1,2,3,5,4,4,2,7,4,6,1,1,1,2,3]
+const decorApple=k=>[8,22,23].includes(k) // 울타리·벤치·등불은 사과로 꾸민다
 const roles=['자율','채집','돌봄','경비','탐험','휴식'],furniture=['통나무 침대','꽃병','조개 등','식탁','친구 초상화']
 const hybrids=['갈기토끼','날개피기','왕관피기'],parents=[[0,1],[1,2],[0,2]],seasons=['봄','여름','가을','겨울']
 const residents=()=>S.folk.filter(a=>a.id<100000&&!a.visitor&&!a.raid&&!a.gone),neighbors=()=>residents().filter(a=>a!==me&&alive(a))
@@ -254,7 +257,8 @@ function install(k,p,done=false){
 }
 function stopPlace(){placing=null;$('place').hidden=true}
 function plan(k){
- if(k>=0&&S.wood<cost[k])return hint('나무가 '+(cost[k]-S.wood)+'개 더 필요해.')
+ if(k>=0&&decorApple(k)&&me.bag<cost[k])return hint('사과가 '+(cost[k]-me.bag)+'개 더 필요해.')
+ if(k>=0&&!decorApple(k)&&S.wood<cost[k])return hint('나무가 '+(cost[k]-S.wood)+'개 더 필요해.')
  placing=k;$('place').hidden=false;$('place').textContent=(k===-2?'가위':k<0?'철거':places[k])+' · 땅을 눌러 배치 / 취소'
 }
 function placeAt(p){
@@ -267,13 +271,13 @@ function placeAt(p){
  }
  if(k<0){if(!b||dist(p,b)>1.65)return hint('철거할 시설 가까이를 눌러 줘.');return demolish(b)}
  if(blocked(p.x,p.z)||S.land.some(q=>dist(p,q)<(radius(q)||.27)+.91)||S.folk.some(a=>alive(a)&&dist(a,p)<1.02))return hint('여기엔 자리가 부족해. 옆 빈 땅을 눌러 봐.')
- if(S.wood<cost[k])return stopPlace()
- if(k===1){if(!me.bag)return hint("사과가 하나 필요해.");me.bag--}S.wood-=cost[k];install(k,p);stopPlace();note(places[k]+' 공사가 시작됐다.')
+ if(decorApple(k)?me.bag<cost[k]:S.wood<cost[k])return stopPlace()
+ if(k===1){if(!me.bag)return hint("사과가 하나 필요해.");me.bag--}if(decorApple(k))me.bag-=cost[k];else S.wood-=cost[k];install(k,p);stopPlace();note(places[k]+(decorApple(k)?'를 놓았다. 숲이 조금 우리 것이 됐다.':' 공사가 시작됐다.'))
 }
 function demolish(b){stopPlace();box(b.name+' 철거','<p>사용한 목재의 절반을 돌려받아.</p>',[['철거하기',()=>{S.wood+=Math.floor(cost[b.facility]/2);erase(b)}]])}
 function construction(tab=0){
- let range=tab===0?[0,11]:tab===1?[11,19]:[19,22]
- box('건설 · 나무 '+S.wood,'<p>시설을 고르고 숲의 빈 땅을 눌러 줘. 공사 중인 곳에는 주민들이 찾아와.</p>',[['생활 시설',()=>construction()],['공동 사업',()=>construction(1)],['그림 도구',tools],...places.slice(...range).map((n,i)=>{let k=i+range[0];return [n+' · '+cost[k],()=>plan(k)]}),['철거',()=>plan(-1)],['내 집과 밭',build]])
+ let range=tab===0?[0,11]:tab===1?[11,19]:[19,24]
+ box('건설 · 나무 '+S.wood,'<p>시설을 고르고 숲의 빈 땅을 눌러 줘. 공사 중인 곳에는 주민들이 찾아와.</p>',[['생활 시설',()=>construction()],['공동 사업',()=>construction(1)],['그림 도구',tools],...places.slice(...range).map((n,i)=>{let k=i+range[0];return [n+' · '+(decorApple(k)?'🍎':'나무 ')+cost[k],()=>plan(k)]}),['철거',()=>plan(-1)],['내 집과 밭',build]])
 }
 function produce(b){
  let k=b.facility,t=S.town
@@ -294,7 +298,7 @@ function facility(b){
  if(!b.done)return hint('공사 중이야. 잠깐만 기다려 줘.')
  let actions=[['수리 · 나무 1',()=>{if(S.wood){S.wood--;b.hp=100;hint('수리 완료!')}}],['철거',()=>demolish(b)]]
  if(can)actions.unshift(['수확',()=>{if(b.ready>S.time)return hint('아직 준비 중이야.');produce(b);hint('창고에 챙겨 뒀어.')}])
- if([2,6].includes(k))actions.unshift(['쉬기',()=>{me.hp=min(100,me.hp+30);me.food+=4;hint('한결 나아졌다.')}])
+ if([2,6,22].includes(k))actions.unshift(['쉬기',()=>{me.hp=min(100,me.hp+30);me.food+=4;hint('한결 나아졌다.')}])
  if(k===13)actions.unshift(['교역',trade]);if(k===17)actions.unshift(['요리',kitchen]);if(k===16)actions.unshift(['회의',council])
  box(b.name,'<p>내구도 '+Math.ceil(b.hp)+(can?'　수확까지 '+max(0,Math.ceil(b.ready-S.time))+'초':'')+'</p>',actions)
 }

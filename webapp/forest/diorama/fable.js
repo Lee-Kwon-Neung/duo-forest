@@ -145,7 +145,7 @@ function loop(){
  let a=pick(S.folk.filter(q=>q.id>0&&q.id<=6));if(!a)return null
  let e=D().diary[0];return {id:a.id,s:'지난번엔 “'+S.r2.end.title+'”에서 끝났어. '+(e?'기억나? '+e:'이번엔 끝까지 같이 가자.')}
 }
-function restore(q){if(q&&by(q.id)){D().witness=q.id;by(q.id).echo=q.s;by(q.id).word50=q.s}}
+function restore(q){let a=q&&(by(q.id)||by(1));if(a){D().witness=a.id;a.echo=q.s;a.word50=q.s}}
 function talk(a){let s=a.word50;if(s){delete a.word50;return s}
  if(a.rebel50&&!a.told50){a.told50=true;return '종이에 적힌 대로 살기 싫어. 내일부터는 내가 지켜 줄게.'}
  if(profile(a).escape)return '끝이 보여. 저기 하얀 데, 같이 넘어갈래?'
@@ -456,7 +456,7 @@ function world(t,dt){
  for(let [i,f] of fish.entries()){
  f.visible=i<d.fish;let a=t*(.51+.023*i)+i*3.4,r=1.28+.15*i
  f.position.set(7+r*sin(a),.136,-4+r*cos(a));f.rotation.y=a+PI/2+.21*sin(t*8+i)}
- water.scale.setScalar(d.flood>S.time?1.79:1)
+ water.scale.setScalar((d.flood>S.time?1.79:1)*(typeof EmptyForest!=='undefined'?EmptyForest.pondScale():1))
  for(let m of groves)m.material.color.set([0xffffff,0xadffcc,0xffb073,0xecfaff][d.season%4])
  for(let m of reflections)m.rotation.y=Math.atan2(me.x-m.position.x,me.z-m.position.z)
  moon.visible=night;moon.position.set(p.x-3*cos(yaw)-6*sin(yaw),4.1,p.z-6*cos(yaw)+3*sin(yaw))
